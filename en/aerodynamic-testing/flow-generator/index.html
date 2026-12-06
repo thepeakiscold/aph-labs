@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aerodynamic Flow Generator — Layout Configurator | APH Labs</title>
+  <meta name="description" content="Modular active aerodynamic flow generator from 2×1 to 4×4 delivering up to 40 m/s laminar airspeed with 3D anti-swirl stators and Python / ROS 2 API.">
+  <link rel="canonical" href="https://www.aph-labs.com/en/aerodynamic-testing/flow-generator/">
+  <link rel="alternate" hreflang="tr" href="https://www.aph-labs.com/aerodinamik-test/akis-jeneratoru/">
+  <link rel="alternate" hreflang="en" href="https://www.aph-labs.com/en/aerodynamic-testing/flow-generator/">
+  <link rel="alternate" hreflang="x-default" href="https://www.aph-labs.com/aerodinamik-test/akis-jeneratoru/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.aph-labs.com/en/aerodynamic-testing/flow-generator/">
+  <meta property="og:title" content="Aerodynamic Flow Generator — 3D Configurator | APH Labs">
+  <meta property="og:description" content="Modular active aerodynamic flow generator from 2×1 to 4×4 delivering up to 40 m/s laminar airspeed with 3D anti-swirl stators and Python / ROS 2 API.">
+  <meta property="og:image" content="https://www.aph-labs.com/assets/img/logo/og_image.png">
+
+  <link rel="icon" type="image/x-icon" href="/assets/img/logo/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/logo/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/img/logo/aph_icon_square.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css?v=8">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.aph-labs.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Aerodynamic Testing",
+      "item": "https://www.aph-labs.com/en/aerodynamic-testing/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Aerodynamic Flow Generator",
+      "item": "https://www.aph-labs.com/en/aerodynamic-testing/flow-generator/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Modular Ducted Aerodynamic Flow Generator",
+  "description": "Modular active aerodynamic flow generator from 2×1 to 4×4 delivering up to 40 m/s laminar airspeed with Python / ROS 2 API.",
+  "brand": {
+    "@type": "Brand",
+    "name": "APH Labs"
+  },
+  "url": "https://www.aph-labs.com/en/aerodynamic-testing/flow-generator/",
+  "image": "https://www.aph-labs.com/assets/img/studio/wind-generator.png"
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/en/" class="brand-link" aria-label="APH Labs">
+        <img src="/assets/logo.svg" alt="APH Labs" class="brand-logo">
+      </a>
+
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">
+            <span>Filament Production</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="/en/filament-production/" class="dropdown-link">
+              <span class="dropdown-link-title">Filament Production Overview</span>
+              <span class="dropdown-link-sub">From plastic waste to quality-controlled filament</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="/en/filament-production/blackbox/" class="dropdown-link">
+              <span class="dropdown-link-title" data-product-name="gauge">BlackBox</span>
+              <span class="dropdown-link-sub" data-product-sub="gauge">Optical Filament Diameter Gauge</span>
+            </a>
+            <a href="/en/filament-production/shredder/" class="dropdown-link">
+              <span class="dropdown-link-title" data-product-name="shredder">Industrial Shredder</span>
+              <span class="dropdown-link-sub" data-product-sub="shredder">Single-Shaft Industrial Shredder</span>
+            </a>
+            <a href="/en/filament-production/extruder/" class="dropdown-link">
+              <span class="dropdown-link-title"><span data-product-name="extruder">Filament Extruder</span> <span class="tag-soon">Soon</span></span>
+              <span class="dropdown-link-sub" data-product-sub="extruder">Filament Extrusion Line</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">
+            <span>Aerodynamic Testing</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="/en/aerodynamic-testing/" class="dropdown-link">
+              <span class="dropdown-link-title">Aerodynamic Testing Overview</span>
+              <span class="dropdown-link-sub">Modular wind and flow testing systems</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="/en/aerodynamic-testing/flow-generator/" class="dropdown-link">
+              <span class="dropdown-link-title" data-product-name="flow">Aerodynamic Flow Generator</span>
+              <span class="dropdown-link-sub" data-product-sub="flow">Modular Ducted Aerodynamic Flow Generator</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="/en/services/" class="nav-link">Services</a>
+        <a href="/en/contact/" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/en/quote/" class="btn btn-primary btn-sm">Request a quote</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="/aerodinamik-test/akis-jeneratoru/" class="" hreflang="tr">TR</a>
+          <a href="/en/aerodynamic-testing/flow-generator/" class="is-active" hreflang="en">EN</a>
+        </div>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-label="Open menu">
+    <div class="mobile-acc-item">
+      <button type="button" class="mobile-acc-trigger" aria-expanded="false">
+        <span>Filament Production</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mobile-acc-panel">
+        <a href="/en/filament-production/">Filament Production Overview</a>
+        <a href="/en/filament-production/blackbox/" data-product-name="gauge">BlackBox</a>
+        <a href="/en/filament-production/shredder/" data-product-name="shredder">Industrial Shredder</a>
+        <a href="/en/filament-production/extruder/"><span data-product-name="extruder">Filament Extruder</span> <span class="tag-soon">Soon</span></a>
+      </div>
+    </div>
+
+    <div class="mobile-acc-item">
+      <button type="button" class="mobile-acc-trigger" aria-expanded="false">
+        <span>Aerodynamic Testing</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mobile-acc-panel">
+        <a href="/en/aerodynamic-testing/">Aerodynamic Testing Overview</a>
+        <a href="/en/aerodynamic-testing/flow-generator/" data-product-name="flow">Aerodynamic Flow Generator</a>
+      </div>
+    </div>
+
+    <a href="/en/services/" class="mobile-direct-link">Services</a>
+    <a href="/en/contact/" class="mobile-direct-link">Contact</a>
+
+    <div class="mobile-drawer-footer">
+      <a href="/en/quote/" class="btn btn-primary" style="width:100%;">Request a quote</a>
+    </div>
+  </div>
+  <main>
+    <section id="configurator" class="hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">›</span><a href="/en/aerodynamic-testing/">Aerodynamic Testing</a><span aria-hidden="true">›</span><span aria-current="page">Aerodynamic Flow Generator</span></nav>
+        <div class="section-header" style="margin-bottom:28px;">
+          <div class="eyebrow">Aerodynamic Testing · 9 Modular Layouts (2×1 to 4×4)</div>
+          <h1 data-product-name="flow">Aerodynamic Flow Generator</h1>
+          <p class="lead" data-product-sub="flow">Modular Ducted Aerodynamic Flow Generator</p>
+        </div>
+
+        <div data-flow-configurator data-lang="en" data-mode="product" data-quote-url="/en/quote/"></div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Key Highlights</div>
+          <h2>Modular active flow matrix scalable from 2×1 to 4×4</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Modular Fan Matrix (2×1 to 4×4)</h3>
+            <p class="text-muted">Independently controlled and synchronized high-response fan modules configurable in 9 layouts from 2×1 up to 4×4.</p>
+          </div>
+          <div class="card">
+            <h3>Up to 40 m/s (144 km/h)</h3>
+            <p class="text-muted">Continuously variable velocity control from low-speed laminar onset to peak airspeed, including dynamic wind gusts.</p>
+          </div>
+          <div class="card">
+            <h3>3D Anti-Swirl Stators &amp; Honeycomb</h3>
+            <p class="text-muted">Integrated downstream 3D aerodynamic stators and hexagonal flow-conditioning honeycomb eliminate rotational swirl.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">System Architecture &amp; Mechanical Details</div>
+          <h2>Multi-fan drive, flow conditioning &amp; Sigma chassis</h2>
+        </div>
+        <div class="grid-2" style="margin-bottom:28px;">
+          <div class="card">
+            <div class="card-media"><img src="/assets/img/studio/wind-generator-closeup.png" alt="3D Anti-Swirl Stators and Hexagonal Honeycomb"></div>
+            <h3>Multi-Fan Drive &amp; Flow Conditioning</h3>
+            <p class="text-muted">Synchronized brushless electric flow units with digital ESCs drive continuously variable airspeeds up to 40 m/s (144 km/h), conditioned by downstream 3D anti-swirl stators, hexagonal conditioning honeycomb, and protective inlet/outlet FOD screens.</p>
+          </div>
+          <div class="card">
+            <h3>Modulation Profiles &amp; Research Integration</h3>
+            <p class="text-muted">Supports steady-state hold, automated ramping, dynamic gusts, and stepped wind profiles over UART, PWM, CAN, and USB (Python &amp; ROS 2 API ready) for propeller testing, pitot calibration, and UAV HIL simulation.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card card-surface">
+            <h3>UAV Hardware-in-the-Loop (HIL) Wind Testing</h3>
+            <p class="text-muted">Commands automated ramping, dynamic wind gusts, and stepped profiles up to 40 m/s via Python or ROS 2 API to test autopilot disturbance rejection indoors.</p>
+          </div>
+          <div class="card card-surface">
+            <h3>Pitot-Static Probe &amp; Airspeed Sensor Calibration</h3>
+            <p class="text-muted">Downstream 3D anti-swirl stators deliver straight-line laminar airflow from low-speed onset to 144 km/h (~78 kts) for repeatable benchtop calibration of pitot tubes and anemometers.</p>
+          </div>
+          <div class="card card-surface">
+            <h3>Propeller, Rotor &amp; Micro-Turbine Thrust Rigs</h3>
+            <p class="text-muted">Rigid Sigma aluminum T-slot rails allow direct downstream mounting of thrust stands to characterize propeller and rotor efficiency across controlled axial inflow speeds.</p>
+          </div>
+          <div class="card card-surface">
+            <h3>Academic Boundary-Layer &amp; Flow Research</h3>
+            <p class="text-muted">Modular synchronized arrays from 2×1 to 4×4 bring repeatable aerodynamic profile, wake, and boundary-layer studies to university labs without facility-scale wind tunnels.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="configuration-table" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Modular Layouts</div>
+          <h2>Configuration table</h2>
+          <p class="text-muted">Compare all 9 modular fan layouts from 2×1 to 4×4 and request a quote directly for your test section.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Layout</th>
+                <th scope="col">Fan Count</th>
+                <th scope="col">Laminar Airspeed</th>
+                <th scope="col">Outlet Size</th>
+                <th scope="col">Total Power</th>
+                <th scope="col">Power Supply</th>
+                <th scope="col">Quote</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>2×1</strong></td><td>2 fans</td><td>Up to 40 m/s</td><td>30 × 15 cm</td><td>1.0 kW (1000 W)</td><td>220V Single-Phase</td><td><a href="/en/quote/?product=flow-generator&amp;konfig=2x1" class="btn btn-secondary btn-sm">Request a quote</a></td></tr>
+              <tr><td><strong>2×2</strong></td><td>4 fans</td><td>Up to 40 m/s</td><td>30 × 30 cm</td><td>2.0 kW (2000 W)</td><td>220V Single-Phase</td><td><a href="/en/quote/?product=flow-generator&amp;konfig=2x2" class="btn btn-secondary btn-sm">Request a quote</a></td></tr>
+              <tr><td><strong>2×3</strong></td><td>6 fans</td><td>Up to 40 m/s</td><td>30 × 45 cm</td><td>3.0 kW (3000 W)</td><td>220V Single-Phase</td><td><a href="/en/quote/?product=flow-generator&amp;konfig=2x3" class="btn btn-secondary btn-sm">Request a quote</a></td></tr>
+              <tr><td><strong>2×4</strong></td><td>8 fans</td><td>Up to 40 m/s</td><td>30 × 60 cm</td><td>4.0 kW (4000 W)</td><td>220V 1-Phase / 380V 3-Phase</td><td><a href="/en/quote/?product=flow-generator&amp;konfig=2x4" class="btn btn-secondary btn-sm">Request a quote</a></td></tr>
+              <tr><td><strong>2×6</strong></td><td>12 fans</td><td>Up to 40 m/s</td><td>30 × 90 cm</td><td>6.0 kW (6000 W)</td><td>380V Three-Phase</td><td><a href="/en/quote/?product=flow-generator&amp;konfig=2x6" class="btn btn-secondary btn-sm">Request a quote</a></td></tr>
+              <tr><td><strong>2×8</strong></td><td>16 fans</td><td>Up to 40 m/s</td><td>30 × 120 cm</td><td>8.0 kW (8000 W)</td><td>380V Three-Phase</td><td><a href="/en/quote/?product=flow-generator&amp;konfig=2x8" class="btn btn-secondary btn-sm">Request a quote</a></td></tr>
+              <tr><td><strong>3×4</strong></td><td>12 fans</td><td>Up to 40 m/s</td><td>45 × 60 cm</td><td>6.0 kW (6000 W)</td><td>380V Three-Phase</td><td><a href="/en/quote/?product=flow-generator&amp;konfig=3x4" class="btn btn-secondary btn-sm">Request a quote</a></td></tr>
+              <tr><td><strong>3×5</strong></td><td>15 fans</td><td>Up to 40 m/s</td><td>45 × 75 cm</td><td>7.5 kW (7500 W)</td><td>380V Three-Phase</td><td><a href="/en/quote/?product=flow-generator&amp;konfig=3x5" class="btn btn-secondary btn-sm">Request a quote</a></td></tr>
+              <tr><td><strong>4×4</strong></td><td>16 fans</td><td>Up to 40 m/s</td><td>60 × 60 cm</td><td>8.0 kW (8000 W)</td><td>380V Three-Phase</td><td><a href="/en/quote/?product=flow-generator&amp;konfig=4x4" class="btn btn-secondary btn-sm">Request a quote</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="customization" class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Customization &amp; Optional Instrumentation</div>
+          <h2>Add probes &amp; accessories to match your test rig</h2>
+          <p class="text-muted">Instrumentation, flow visualization, and mobility options engineered to mount directly onto the modular T-slot aluminum frame.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-media"><img src="/assets/img/probes/probe-pitot.jpg" alt="Pitot-Static Velocity Probe"></div>
+            <div class="eyebrow">Velocity &amp; Pressure</div>
+            <h3>Pitot-Static Velocity Probe</h3>
+            <p class="text-muted">Differential-pressure reference pitot-static probe for live airspeed verification and closed-loop velocity hold.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-media"><img src="/assets/img/probes/probe-hotwire.jpg" alt="Hot-Wire Anemometer Probe"></div>
+            <div class="eyebrow">Turbulence &amp; Boundary Layer</div>
+            <h3>Hot-Wire Anemometer Probe</h3>
+            <p class="text-muted">High-frequency velocity fluctuation and boundary-layer turbulence intensity mapping probe integration.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-media"><img src="/assets/img/probes/probe-smoke.jpg" alt="Fog / Smoke Generator (Smoke Rake)"></div>
+            <div class="eyebrow">Flow Visualization</div>
+            <h3>Fog / Smoke Generator (Smoke Rake)</h3>
+            <p class="text-muted">Controlled fog/smoke injection manifold for visual streamline, wake, and vortex studies around airfoils and UAV frames.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-media"><img src="/assets/img/probes/probe-loadcell.jpg" alt="6-Axis Load Cell &amp; Thrust Rig"></div>
+            <div class="eyebrow">Force &amp; Thrust</div>
+            <h3>6-Axis Load Cell &amp; Thrust Rig</h3>
+            <p class="text-muted">T-slot rail-mounted force and torque sensor fixture for lift, drag, and propeller/rotor thrust characterization.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-media"><img src="/assets/img/probes/probe-ambient.jpg" alt="Temperature, Humidity &amp; Barometric Probe"></div>
+            <div class="eyebrow">Ambient Compensation</div>
+            <h3>Temperature, Humidity &amp; Barometric Probe</h3>
+            <p class="text-muted">Environmental telemetry kit for real-time air density compensation and repeatable aerodynamic test logging.</p>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top:40px;margin-bottom:20px;">
+          <div class="eyebrow">Probes &amp; Accessories Configuration Table</div>
+          <h3>Optional instrumentation comparison</h3>
+        </div>
+        <div class="table-scroll">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Probe / Accessory</th>
+                <th scope="col">Measurement / Function</th>
+                <th scope="col">Interface / Mounting</th>
+                <th scope="col">Compatible Configurations</th>
+                <th scope="col">Quote</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pitot-Static Velocity Probe</strong></td>
+                <td>Reference airspeed &amp; differential pressure (closed-loop velocity hold)</td>
+                <td>CAN / USB (Python &amp; ROS 2)</td>
+                <td>2×1 – 4×4 (All)</td>
+                <td><a href="/en/quote/?product=flow-generator&amp;opsiyon=pitot" class="btn btn-secondary btn-sm">Add</a></td>
+              </tr>
+              <tr>
+                <td><strong>Hot-Wire Anemometer Probe</strong></td>
+                <td>Boundary-layer velocity profile &amp; turbulence intensity mapping</td>
+                <td>Analog / USB DAQ</td>
+                <td>2×1 – 4×4 (All)</td>
+                <td><a href="/en/quote/?product=flow-generator&amp;opsiyon=hotwire" class="btn btn-secondary btn-sm">Add</a></td>
+              </tr>
+              <tr>
+                <td><strong>Fog / Smoke Generator (Smoke Rake)</strong></td>
+                <td>Airfoil and frame streamline &amp; vortex flow visualization</td>
+                <td>PWM / Digital trigger · Rail mount</td>
+                <td>2×2 – 4×4</td>
+                <td><a href="/en/quote/?product=flow-generator&amp;opsiyon=smoke" class="btn btn-secondary btn-sm">Add</a></td>
+              </tr>
+              <tr>
+                <td><strong>6-Axis Load Cell &amp; Thrust Rig</strong></td>
+                <td>Lift, drag, propeller thrust, and torque characterization</td>
+                <td>CAN / USB / Ethernet · T-slot rail</td>
+                <td>2×2 – 4×4</td>
+                <td><a href="/en/quote/?product=flow-generator&amp;opsiyon=loadcell" class="btn btn-secondary btn-sm">Add</a></td>
+              </tr>
+              <tr>
+                <td><strong>Temperature, Humidity &amp; Barometric Probe</strong></td>
+                <td>Real-time air density (ρ) compensation</td>
+                <td>UART / USB (Python &amp; ROS 2)</td>
+                <td>2×1 – 4×4 (All)</td>
+                <td><a href="/en/quote/?product=flow-generator&amp;opsiyon=ambient" class="btn btn-secondary btn-sm">Add</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="specifications" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Engineering Datasheet</div>
+          <h2>Full technical specifications</h2>
+        </div>
+      <div class="table-scroll">
+        <table class="spec-table">
+          <tbody>
+            <tr><th scope="row">Array Architecture</th><td>Modular Active Fan Matrix from 2×1 to 4×4 (9 Layouts: 2–16 Synchronized Units)</td></tr>
+            <tr><th scope="row">Module Size &amp; Power</th><td>15 × 15 cm / 500 W (Per Cell)</td></tr>
+            <tr><th scope="row">Maximum Air Velocity</th><td>Up to 40 m/s (144 km/h / ~78 kts)</td></tr>
+            <tr><th scope="row">Velocity Controllability</th><td>Continuously Variable from Laminar Onset to Peak</td></tr>
+            <tr><th scope="row">Flow Conditioning</th><td>Downstream 3D Aerodynamic Anti-Swirl Stators + Hexagonal Conditioning Honeycomb</td></tr>
+            <tr><th scope="row">Drive System</th><td>High-Efficiency Brushless Electric Motors + Digital ESCs</td></tr>
+            <tr><th scope="row">Modulation Modes</th><td>Steady-State Hold, Ramping, Dynamic Gusts, Stepped Wind</td></tr>
+            <tr><th scope="row">Digital Control Interface</th><td>UART / PWM / CAN / USB (Python & ROS 2 API Ready)</td></tr>
+            <tr><th scope="row">Frame Construction</th><td>Rigid Sigma Aluminum Profile Chassis with T-Slot Rails</td></tr>
+            <tr><th scope="row">Safety Protection</th><td>Protective Inlet/Outlet Foreign Object Debris (FOD) Screens</td></tr>
+            <tr><th scope="row">Target Applications</th><td>Propeller Testing, Pitot Calibration, UAV HIL Simulation</td></tr>
+            <tr><th scope="row">Operating Temperature</th><td>-20 °C to +70 °C</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Connectivity &amp; Integration</div>
+          <h2>Real-time digital control API</h2>
+          <p class="text-muted">Millisecond-responsive airflow modulation via UART, PWM, CAN, and USB with Python and ROS 2 API support.</p>
+        </div>
+        <div class="chip-row">
+          <span class="chip">USB</span>
+          <span class="chip">UART</span>
+          <span class="chip">CAN</span>
+          <span class="chip">PWM</span>
+          <span class="chip">Python API</span>
+          <span class="chip">ROS 2 API</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Request a quote for your selected layout</h2>
+            <p class="text-muted">Share your layout, pitot calibration fixture, or UAV HIL integration requirements with our engineering team.</p>
+          </div>
+          <a href="/en/quote/?product=flow-generator" class="btn btn-primary">Request a quote</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="/assets/logo.svg" alt="APH Labs" class="footer-logo">
+          <p style="font-size:14.5px;max-width:34ch;">Benchtop, industrial-grade laboratory instruments with open digital interfaces.</p>
+          <p style="margin-top:12px;font-size:14.5px;"><a href="mailto:info@aph-labs.com" style="color:#FFFFFF;text-decoration:underline;">info@aph-labs.com</a></p>
+        </div>
+        <div>
+          <div class="footer-heading">Filament Production</div>
+          <ul class="footer-links">
+            <li><a href="/en/filament-production/">Overview</a></li>
+            <li><a href="/en/filament-production/blackbox/" data-product-name="gauge">BlackBox</a></li>
+            <li><a href="/en/filament-production/shredder/" data-product-name="shredder">Industrial Shredder</a></li>
+            <li><a href="/en/filament-production/extruder/" data-product-name="extruder">Filament Extruder</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Aerodynamic Testing</div>
+          <ul class="footer-links">
+            <li><a href="/en/aerodynamic-testing/">Overview</a></li>
+            <li><a href="/en/aerodynamic-testing/flow-generator/" data-product-name="flow">Aerodynamic Flow Generator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Company</div>
+          <ul class="footer-links">
+            <li><a href="/en/services/">Services</a></li>
+            <li><a href="/en/quote/">Request a quote</a></li>
+            <li><a href="/en/contact/">Contact</a></li>
+            <li><a href="/en/privacy/">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 APH Labs — Precision Engineering &amp; Industrial Instruments</span>
+        <span>www.aph-labs.com</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/products.js?v=11"></script>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/flow-configurator.js?v=12"></script>
+</body>
+</html>

@@ -5,27 +5,87 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.aph-labs.com/order/</loc>
-    <priority>0.95</priority>
+    <loc>https://www.aph-labs.com/en/</loc>
+    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.aph-labs.com/products/</loc>
+    <loc>https://www.aph-labs.com/filament-uretimi/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.aph-labs.com/products/optical-filament-gauge/</loc>
-    <priority>0.85</priority>
+    <loc>https://www.aph-labs.com/en/filament-production/</loc>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.aph-labs.com/products/aerodynamic-flow-generator/</loc>
-    <priority>0.85</priority>
+    <loc>https://www.aph-labs.com/filament-uretimi/blackbox/</loc>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.aph-labs.com/products/industrial-shredder/</loc>
-    <priority>0.85</priority>
+    <loc>https://www.aph-labs.com/en/filament-production/blackbox/</loc>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.aph-labs.com/privacy/</loc>
+    <loc>https://www.aph-labs.com/filament-uretimi/parcalayici/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aph-labs.com/en/filament-production/shredder/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aph-labs.com/filament-uretimi/ekstruder/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aph-labs.com/en/filament-production/extruder/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aph-labs.com/aerodinamik-test/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.aph-labs.com/en/aerodynamic-testing/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.aph-labs.com/aerodinamik-test/akis-jeneratoru/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aph-labs.com/en/aerodynamic-testing/flow-generator/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aph-labs.com/hizmetler/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aph-labs.com/en/services/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aph-labs.com/teklif/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.aph-labs.com/en/quote/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.aph-labs.com/iletisim/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aph-labs.com/en/contact/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.aph-labs.com/gizlilik/</loc>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.aph-labs.com/en/privacy/</loc>
     <priority>0.4</priority>
   </url>
 </urlset>

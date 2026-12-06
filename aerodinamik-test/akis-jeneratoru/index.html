@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aerodinamik Akış Jeneratörü — Konfigüratör | APH Labs</title>
+  <meta name="description" content="2×1'den 4×4'e modüler aktif fan matrisi, 3D anti-girdap statorları ve Python / ROS 2 dijital kontrol API ile 40 m/s laminer hava akışı.">
+  <link rel="canonical" href="https://www.aph-labs.com/aerodinamik-test/akis-jeneratoru/">
+  <link rel="alternate" hreflang="tr" href="https://www.aph-labs.com/aerodinamik-test/akis-jeneratoru/">
+  <link rel="alternate" hreflang="en" href="https://www.aph-labs.com/en/aerodynamic-testing/flow-generator/">
+  <link rel="alternate" hreflang="x-default" href="https://www.aph-labs.com/aerodinamik-test/akis-jeneratoru/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.aph-labs.com/aerodinamik-test/akis-jeneratoru/">
+  <meta property="og:title" content="Aerodinamik Akış Jeneratörü — 3D Konfigüratör | APH Labs">
+  <meta property="og:description" content="2×1'den 4×4'e modüler aktif fan matrisi, 3D anti-girdap statorları ve Python / ROS 2 dijital kontrol API ile 40 m/s laminer hava akışı.">
+  <meta property="og:image" content="https://www.aph-labs.com/assets/img/logo/og_image.png">
+
+  <link rel="icon" type="image/x-icon" href="/assets/img/logo/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/logo/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/img/logo/aph_icon_square.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css?v=8">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Ana Sayfa",
+      "item": "https://www.aph-labs.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Aerodinamik Test",
+      "item": "https://www.aph-labs.com/aerodinamik-test/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Aerodinamik Akış Jeneratörü",
+      "item": "https://www.aph-labs.com/aerodinamik-test/akis-jeneratoru/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Modüler Kanallı Aerodinamik Akış Jeneratörü",
+  "description": "2×1'den 4×4'e modüler aktif fan matrisi, 3D anti-girdap statorları ve Python / ROS 2 API ile 40 m/s laminer hava akışı.",
+  "brand": {
+    "@type": "Brand",
+    "name": "APH Labs"
+  },
+  "url": "https://www.aph-labs.com/aerodinamik-test/akis-jeneratoru/",
+  "image": "https://www.aph-labs.com/assets/img/studio/wind-generator.png"
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="APH Labs">
+        <img src="/assets/logo.svg" alt="APH Labs" class="brand-logo">
+      </a>
+
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">
+            <span>Filament Üretimi</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="/filament-uretimi/" class="dropdown-link">
+              <span class="dropdown-link-title">Filament Üretimi Genel Bakış</span>
+              <span class="dropdown-link-sub">Plastik atıktan kalite kontrollü filamente</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="/filament-uretimi/blackbox/" class="dropdown-link">
+              <span class="dropdown-link-title" data-product-name="gauge">BlackBox</span>
+              <span class="dropdown-link-sub" data-product-sub="gauge">Optik Filament Çap Ölçüm Cihazı</span>
+            </a>
+            <a href="/filament-uretimi/parcalayici/" class="dropdown-link">
+              <span class="dropdown-link-title" data-product-name="shredder">Endüstriyel Parçalayıcı</span>
+              <span class="dropdown-link-sub" data-product-sub="shredder">Tek Şaftlı Endüstriyel Parçalayıcı</span>
+            </a>
+            <a href="/filament-uretimi/ekstruder/" class="dropdown-link">
+              <span class="dropdown-link-title"><span data-product-name="extruder">Filament Ekstrüder</span> <span class="tag-soon">Yakında</span></span>
+              <span class="dropdown-link-sub" data-product-sub="extruder">Filament Ekstrüzyon Hattı</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">
+            <span>Aerodinamik Test</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="/aerodinamik-test/" class="dropdown-link">
+              <span class="dropdown-link-title">Aerodinamik Test Genel Bakış</span>
+              <span class="dropdown-link-sub">Modüler rüzgar ve akış test sistemleri</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="/aerodinamik-test/akis-jeneratoru/" class="dropdown-link">
+              <span class="dropdown-link-title" data-product-name="flow">Aerodinamik Akış Jeneratörü</span>
+              <span class="dropdown-link-sub" data-product-sub="flow">Modüler Kanallı Aerodinamik Akış Jeneratörü</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="/hizmetler/" class="nav-link">Hizmetler</a>
+        <a href="/iletisim/" class="nav-link">İletişim</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/teklif/" class="btn btn-primary btn-sm">Teklif al</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="/aerodinamik-test/akis-jeneratoru/" class="is-active" hreflang="tr">TR</a>
+          <a href="/en/aerodynamic-testing/flow-generator/" class="" hreflang="en">EN</a>
+        </div>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Menüyü aç">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-label="Menüyü aç">
+    <div class="mobile-acc-item">
+      <button type="button" class="mobile-acc-trigger" aria-expanded="false">
+        <span>Filament Üretimi</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mobile-acc-panel">
+        <a href="/filament-uretimi/">Filament Üretimi Genel Bakış</a>
+        <a href="/filament-uretimi/blackbox/" data-product-name="gauge">BlackBox</a>
+        <a href="/filament-uretimi/parcalayici/" data-product-name="shredder">Endüstriyel Parçalayıcı</a>
+        <a href="/filament-uretimi/ekstruder/"><span data-product-name="extruder">Filament Ekstrüder</span> <span class="tag-soon">Yakında</span></a>
+      </div>
+    </div>
+
+    <div class="mobile-acc-item">
+      <button type="button" class="mobile-acc-trigger" aria-expanded="false">
+        <span>Aerodinamik Test</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mobile-acc-panel">
+        <a href="/aerodinamik-test/">Aerodinamik Test Genel Bakış</a>
+        <a href="/aerodinamik-test/akis-jeneratoru/" data-product-name="flow">Aerodinamik Akış Jeneratörü</a>
+      </div>
+    </div>
+
+    <a href="/hizmetler/" class="mobile-direct-link">Hizmetler</a>
+    <a href="/iletisim/" class="mobile-direct-link">İletişim</a>
+
+    <div class="mobile-drawer-footer">
+      <a href="/teklif/" class="btn btn-primary" style="width:100%;">Teklif al</a>
+    </div>
+  </div>
+  <main>
+    <section id="konfigurator" class="hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Ana Sayfa</a><span aria-hidden="true">›</span><a href="/aerodinamik-test/">Aerodinamik Test</a><span aria-hidden="true">›</span><span aria-current="page">Aerodinamik Akış Jeneratörü</span></nav>
+        <div class="section-header" style="margin-bottom:28px;">
+          <div class="eyebrow">Aerodinamik Test · 9 Farklı Konfigürasyon (2×1'den 4×4'e)</div>
+          <h1 data-product-name="flow">Aerodinamik Akış Jeneratörü</h1>
+          <p class="lead" data-product-sub="flow">Modüler Kanallı Aerodinamik Akış Jeneratörü</p>
+        </div>
+
+        <div data-flow-configurator data-lang="tr" data-mode="product" data-quote-url="/teklif/"></div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Öne Çıkan Özellikler</div>
+          <h2>2×1'den 4×4'e ölçeklenebilir aktif akış mimarisi</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>2×1'den 4×4'e Modüler Fan Matrisi</h3>
+            <p class="text-muted">Test alanınıza göre 2×1'den 4×4'e kadar 9 farklı konfigürasyonda yapılandırılabilen, bağımsız kontrol edilebilen ve senkronize yüksek tepkili akış üniteleri.</p>
+          </div>
+          <div class="card">
+            <h3>40 m/s (144 km/h) Laminer Hız</h3>
+            <p class="text-muted">Düşük laminer başlangıç hızlarından tepe hızlara kadar kademesiz hassas hız regülasyonu ve dinamik darbe (gust) profilleri.</p>
+          </div>
+          <div class="card">
+            <h3>3D Anti-Girdap Statorları &amp; Petek</h3>
+            <p class="text-muted">Çıkış yönündeki 3D aerodinamik statorlar ve altıgen akış şartlandırma petekleri dönme kaynaklı türbülansı ve girdapları yok eder.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Sistem Mimarisi &amp; Mekanik Detaylar</div>
+          <h2>Çoklu fan tahriki, akış şartlandırma ve Sigma şasi</h2>
+        </div>
+        <div class="grid-2" style="margin-bottom:28px;">
+          <div class="card">
+            <div class="card-media"><img src="/assets/img/studio/wind-generator-closeup.png" alt="3D Anti-Girdap Statorları ve Altıgen Petek"></div>
+            <h3>Çoklu Fan Tahriki &amp; Akış Şartlandırma</h3>
+            <p class="text-muted">Dijital ESC'li senkronize fırçasız elektrik motorlu akış üniteleri 40 m/s'ye (144 km/h) kadar kademesiz hız üretir; çıkış 3D anti-girdap statorları, altıgen akış şartlandırma petekleri ve giriş/çıkış FOD koruma ızgaraları ile Sigma alüminyum T-kanal şaside şartlandırılır.</p>
+          </div>
+          <div class="card">
+            <h3>Modülasyon Modları &amp; Araştırma Entegrasyonu</h3>
+            <p class="text-muted">Pervane testleri, pitot/hız sensörü kalibrasyonu ve İHA HIL simülasyonları için UART, PWM, CAN ve USB (Python &amp; ROS 2 API uyumlu) üzerinden sabit hız tutma, otomatik rampa, dinamik darbe ve adımlı rüzgar profilleri sunar.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card card-surface">
+            <h3>İHA Hardware-in-the-Loop (HIL) Rüzgar Testleri</h3>
+            <p class="text-muted">Python veya ROS 2 API üzerinden 40 m/s'ye kadar otomatik rampa, dinamik rüzgar darbesi (gust) ve adımlı profiller üreterek otopilotların rüzgar tepkisini laboratuvarda doğrular.</p>
+          </div>
+          <div class="card card-surface">
+            <h3>Pitot Tüpü &amp; Hava Hızı Sensörü Kalibrasyonu</h3>
+            <p class="text-muted">Çıkış 3D anti-girdap statorları ile düşük hızdan 144 km/h (~78 kts) hıza kadar doğrusal laminer akış sağlayarak pitot-statik problar ve anemometreler için tekrarlanabilir kalibrasyon sunar.</p>
+          </div>
+          <div class="card card-surface">
+            <h3>Pervane, Rotor &amp; Mikro Türbin İtki Testleri</h3>
+            <p class="text-muted">Rijit Sigma alüminyum T-kanal raylar üzerine doğrudan bağlanan itki/tork düzenekleriyle kontrollü serbest akım hızlarında pervane ve rotor verimlilik haritalaması yapar.</p>
+          </div>
+          <div class="card card-surface">
+            <h3>Akademik Sınır Tabaka &amp; Aerodinamik Araştırmalar</h3>
+            <p class="text-muted">2×1'den 4×4'e ölçeklenebilir senkronize fan dizisi ile üniversite laboratuvarlarında devasa rüzgar tünellerine gerek kalmadan kanat profili ve sınır tabaka deneylerinin yapılmasını sağlar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="konfigurasyon-tablosu" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Modüler Konfigürasyonlar</div>
+          <h2>Konfigürasyon tablosu</h2>
+          <p class="text-muted">2×1'den 4×4'e tüm modüler fan konfigürasyonlarını karşılaştırın ve test alanınıza uygun seçenek için doğrudan teklif oluşturun.</p>
+        </div>
+        <div class="table-scroll">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Konfigürasyon</th>
+                <th scope="col">Fan Sayısı</th>
+                <th scope="col">Laminer Hız</th>
+                <th scope="col">Çıkış Boyutu</th>
+                <th scope="col">Toplam Güç</th>
+                <th scope="col">Elektrik Beslemesi</th>
+                <th scope="col">Teklif</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>2×1</strong></td><td>2 fan</td><td>40 m/s'ye kadar</td><td>30 × 15 cm</td><td>1.0 kW (1000 W)</td><td>220V Tek Faz</td><td><a href="/teklif/?urun=akis-jeneratoru&amp;konfig=2x1" class="btn btn-secondary btn-sm">Teklif al</a></td></tr>
+              <tr><td><strong>2×2</strong></td><td>4 fan</td><td>40 m/s'ye kadar</td><td>30 × 30 cm</td><td>2.0 kW (2000 W)</td><td>220V Tek Faz</td><td><a href="/teklif/?urun=akis-jeneratoru&amp;konfig=2x2" class="btn btn-secondary btn-sm">Teklif al</a></td></tr>
+              <tr><td><strong>2×3</strong></td><td>6 fan</td><td>40 m/s'ye kadar</td><td>30 × 45 cm</td><td>3.0 kW (3000 W)</td><td>220V Tek Faz</td><td><a href="/teklif/?urun=akis-jeneratoru&amp;konfig=2x3" class="btn btn-secondary btn-sm">Teklif al</a></td></tr>
+              <tr><td><strong>2×4</strong></td><td>8 fan</td><td>40 m/s'ye kadar</td><td>30 × 60 cm</td><td>4.0 kW (4000 W)</td><td>220V Tek Faz / 380V Trifaze</td><td><a href="/teklif/?urun=akis-jeneratoru&amp;konfig=2x4" class="btn btn-secondary btn-sm">Teklif al</a></td></tr>
+              <tr><td><strong>2×6</strong></td><td>12 fan</td><td>40 m/s'ye kadar</td><td>30 × 90 cm</td><td>6.0 kW (6000 W)</td><td>380V Trifaze</td><td><a href="/teklif/?urun=akis-jeneratoru&amp;konfig=2x6" class="btn btn-secondary btn-sm">Teklif al</a></td></tr>
+              <tr><td><strong>2×8</strong></td><td>16 fan</td><td>40 m/s'ye kadar</td><td>30 × 120 cm</td><td>8.0 kW (8000 W)</td><td>380V Trifaze</td><td><a href="/teklif/?urun=akis-jeneratoru&amp;konfig=2x8" class="btn btn-secondary btn-sm">Teklif al</a></td></tr>
+              <tr><td><strong>3×4</strong></td><td>12 fan</td><td>40 m/s'ye kadar</td><td>45 × 60 cm</td><td>6.0 kW (6000 W)</td><td>380V Trifaze</td><td><a href="/teklif/?urun=akis-jeneratoru&amp;konfig=3x4" class="btn btn-secondary btn-sm">Teklif al</a></td></tr>
+              <tr><td><strong>3×5</strong></td><td>15 fan</td><td>40 m/s'ye kadar</td><td>45 × 75 cm</td><td>7.5 kW (7500 W)</td><td>380V Trifaze</td><td><a href="/teklif/?urun=akis-jeneratoru&amp;konfig=3x5" class="btn btn-secondary btn-sm">Teklif al</a></td></tr>
+              <tr><td><strong>4×4</strong></td><td>16 fan</td><td>40 m/s'ye kadar</td><td>60 × 60 cm</td><td>8.0 kW (8000 W)</td><td>380V Trifaze</td><td><a href="/teklif/?urun=akis-jeneratoru&amp;konfig=4x4" class="btn btn-secondary btn-sm">Teklif al</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="ozellestirme" class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Özelleştirme &amp; Opsiyonel Donanımlar</div>
+          <h2>Test düzeneğinize uygun prob ve aksesuarları ekleyin</h2>
+          <p class="text-muted">Modüler T-kanal alüminyum şasi üzerine doğrudan monte edilebilen ölçüm probları, akış görselleştirme ve taşıma seçenekleri.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-media"><img src="/assets/img/probes/probe-pitot.jpg" alt="Pitot-Statik Hız Probu"></div>
+            <div class="eyebrow">Hız &amp; Basınç</div>
+            <h3>Pitot-Statik Hız Probu</h3>
+            <p class="text-muted">Fark basınç sensörlü referans pitot-statik prob; canlı hız doğrulaması ve kapalı çevrim hız regülasyonu sağlar.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-media"><img src="/assets/img/probes/probe-hotwire.jpg" alt="Sıcak Tel (Hot-Wire) Anemometre"></div>
+            <div class="eyebrow">Türbülans &amp; Sınır Tabaka</div>
+            <h3>Sıcak Tel (Hot-Wire) Anemometre</h3>
+            <p class="text-muted">Yüksek frekanslı hız dalgalanması ve sınır tabaka türbülans yoğunluğu haritalaması için hassas prob entegrasyonu.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-media"><img src="/assets/img/probes/probe-smoke.jpg" alt="Sis / Duman Jeneratörü (Smoke Rake)"></div>
+            <div class="eyebrow">Akış Görselleştirme</div>
+            <h3>Sis / Duman Jeneratörü (Smoke Rake)</h3>
+            <p class="text-muted">Kanat profili, gövde etrafındaki akım çizgileri ve girdap yapılarının görsel analizi için kontrollü sis/duman besleme aparatı.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-media"><img src="/assets/img/probes/probe-loadcell.jpg" alt="6 Eksenli Yük Hücresi &amp; İtki Düzeneği"></div>
+            <div class="eyebrow">Kuvvet &amp; İtki</div>
+            <h3>6 Eksenli Yük Hücresi &amp; İtki Düzeneği</h3>
+            <p class="text-muted">Pervane, rotor ve kanat modellerinin taşıma, sürükleme ve tork ölçümleri için T-kanal ray montajlı sensör kiti.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-media"><img src="/assets/img/probes/probe-ambient.jpg" alt="Sıcaklık, Nem &amp; Barometrik Sensör"></div>
+            <div class="eyebrow">Ortam Kompanzasyonu</div>
+            <h3>Sıcaklık, Nem &amp; Barometrik Sensör</h3>
+            <p class="text-muted">Anlık hava yoğunluğu kompanzasyonu ve tekrarlanabilir test verisi için çevresel sensör paketi.</p>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top:40px;margin-bottom:20px;">
+          <div class="eyebrow">Prob &amp; Aksesuar Konfigürasyon Tablosu</div>
+          <h3>Opsiyonel donanım karşılaştırması</h3>
+        </div>
+        <div class="table-scroll">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Prob / Aksesuar</th>
+                <th scope="col">Ölçüm / İşlev</th>
+                <th scope="col">Arayüz / Montaj</th>
+                <th scope="col">Uyumlu Konfigürasyonlar</th>
+                <th scope="col">Teklif</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pitot-Statik Hız Probu</strong></td>
+                <td>Referans hava hızı &amp; fark basınç (kapalı çevrim hız tutma)</td>
+                <td>CAN / USB (Python &amp; ROS 2)</td>
+                <td>2×1 – 4×4 (Tümü)</td>
+                <td><a href="/teklif/?urun=akis-jeneratoru&amp;opsiyon=pitot" class="btn btn-secondary btn-sm">Ekle</a></td>
+              </tr>
+              <tr>
+                <td><strong>Sıcak Tel (Hot-Wire) Anemometre</strong></td>
+                <td>Sınır tabaka hız profili &amp; türbülans yoğunluğu haritalaması</td>
+                <td>Analog / USB veri toplama</td>
+                <td>2×1 – 4×4 (Tümü)</td>
+                <td><a href="/teklif/?urun=akis-jeneratoru&amp;opsiyon=hotwire" class="btn btn-secondary btn-sm">Ekle</a></td>
+              </tr>
+              <tr>
+                <td><strong>Sis / Duman Jeneratörü (Smoke Rake)</strong></td>
+                <td>Kanat profili ve gövde çevresi akım çizgisi &amp; girdap görselleştirme</td>
+                <td>PWM / Dijital tetik · Giriş/çıkış rayı</td>
+                <td>2×2 – 4×4</td>
+                <td><a href="/teklif/?urun=akis-jeneratoru&amp;opsiyon=smoke" class="btn btn-secondary btn-sm">Ekle</a></td>
+              </tr>
+              <tr>
+                <td><strong>6 Eksenli Yük Hücresi &amp; İtki Düzeneği</strong></td>
+                <td>Taşıma, sürükleme, pervane itki ve tork ölçümü</td>
+                <td>CAN / USB / Ethernet · T-kanal ray</td>
+                <td>2×2 – 4×4</td>
+                <td><a href="/teklif/?urun=akis-jeneratoru&amp;opsiyon=loadcell" class="btn btn-secondary btn-sm">Ekle</a></td>
+              </tr>
+              <tr>
+                <td><strong>Sıcaklık, Nem &amp; Barometrik Sensör</strong></td>
+                <td>Gerçek zamanlı hava yoğunluğu (ρ) kompanzasyonu</td>
+                <td>UART / USB (Python &amp; ROS 2)</td>
+                <td>2×1 – 4×4 (Tümü)</td>
+                <td><a href="/teklif/?urun=akis-jeneratoru&amp;opsiyon=ambient" class="btn btn-secondary btn-sm">Ekle</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="teknik-ozellikler" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Mühendislik Veri Sayfası</div>
+          <h2>Tam teknik özellikler</h2>
+        </div>
+      <div class="table-scroll">
+        <table class="spec-table">
+          <tbody>
+            <tr><th scope="row">Matris Mimarisi</th><td>2×1'den 4×4'e Modüler Aktif Fan Matrisi (9 Farklı Konfigürasyon: 2–16 Senkronize Ünite)</td></tr>
+            <tr><th scope="row">Hücre Boyutu &amp; Gücü</th><td>15 × 15 cm / 500 W (Hücre Başına)</td></tr>
+            <tr><th scope="row">Maksimum Hava Hızı</th><td>40 m/s'ye Kadar (144 km/h / ~78 kts)</td></tr>
+            <tr><th scope="row">Hız Kontrol Edilebilirliği</th><td>Laminer Başlangıçtan Zirve Hıza Kademesiz Regülasyon</td></tr>
+            <tr><th scope="row">Akış Şartlandırma</th><td>Çıkış 3D Aerodinamik Anti-Girdap Statorları + Altıgen Akış Şartlandırma Petekleri</td></tr>
+            <tr><th scope="row">Tahrik Sistemi</th><td>Yüksek Verimli Fırçasız Motorlar + Dijital ESC</td></tr>
+            <tr><th scope="row">Çalışma Modları</th><td>Sabit Hız, Otomatik Rampa, Dinamik Darbe (Gust), Adımlı Rüzgar</td></tr>
+            <tr><th scope="row">Dijital Kontrol Arayüzü</th><td>UART / PWM / CAN / USB (Python ve ROS 2 API)</td></tr>
+            <tr><th scope="row">Şasi Yapısı</th><td>Rijit Sigma Alüminyum Profil, Modüler T-Kanal Raylar</td></tr>
+            <tr><th scope="row">Güvenlik Koruması</th><td>Giriş ve Çıkış Yabancı Cisim (FOD) Izgaraları</td></tr>
+            <tr><th scope="row">Hedef Uygulamalar</th><td>Pervane Testleri, Pitot Kalibrasyonu, İHA HIL Simülasyonu</td></tr>
+            <tr><th scope="row">Çalışma Sıcaklığı</th><td>-20 °C ila +70 °C</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Bağlantı &amp; Entegrasyon</div>
+          <h2>Gerçek zamanlı dijital kontrol API'si</h2>
+          <p class="text-muted">UART, PWM, CAN ve USB üzerinden Python ve ROS 2 ile milisaniye tepkili akış profili kontrolü.</p>
+        </div>
+        <div class="chip-row">
+          <span class="chip">USB</span>
+          <span class="chip">UART</span>
+          <span class="chip">CAN</span>
+          <span class="chip">PWM</span>
+          <span class="chip">Python API</span>
+          <span class="chip">ROS 2 API</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Seçtiğiniz konfigürasyon için teklif alın</h2>
+            <p class="text-muted">Özel konfigürasyon, pitot kalibrasyon aparatı veya İHA HIL entegrasyon gereksinimleriniz için mühendislik ekibimizle görüşün.</p>
+          </div>
+          <a href="/teklif/?urun=akis-jeneratoru" class="btn btn-primary">Teklif al</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="/assets/logo.svg" alt="APH Labs" class="footer-logo">
+          <p style="font-size:14.5px;max-width:34ch;">Açık dijital arayüzlere sahip tezgah üstü endüstriyel laboratuvar cihazları.</p>
+          <p style="margin-top:12px;font-size:14.5px;"><a href="mailto:info@aph-labs.com" style="color:#FFFFFF;text-decoration:underline;">info@aph-labs.com</a></p>
+        </div>
+        <div>
+          <div class="footer-heading">Filament Üretimi</div>
+          <ul class="footer-links">
+            <li><a href="/filament-uretimi/">Genel Bakış</a></li>
+            <li><a href="/filament-uretimi/blackbox/" data-product-name="gauge">BlackBox</a></li>
+            <li><a href="/filament-uretimi/parcalayici/" data-product-name="shredder">Endüstriyel Parçalayıcı</a></li>
+            <li><a href="/filament-uretimi/ekstruder/" data-product-name="extruder">Filament Ekstrüder</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Aerodinamik Test</div>
+          <ul class="footer-links">
+            <li><a href="/aerodinamik-test/">Genel Bakış</a></li>
+            <li><a href="/aerodinamik-test/akis-jeneratoru/" data-product-name="flow">Aerodinamik Akış Jeneratörü</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Kurumsal</div>
+          <ul class="footer-links">
+            <li><a href="/hizmetler/">Hizmetler</a></li>
+            <li><a href="/teklif/">Teklif al</a></li>
+            <li><a href="/iletisim/">İletişim</a></li>
+            <li><a href="/gizlilik/">Gizlilik Politikası</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 APH Labs — Hassas Mühendislik ve Endüstriyel Cihazlar</span>
+        <span>www.aph-labs.com</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/products.js?v=11"></script>
+  <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/flow-configurator.js?v=12"></script>
+</body>
+</html>

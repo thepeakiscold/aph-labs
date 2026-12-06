@@ -3,758 +3,401 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>APH Labs | Hassas Mühendislik ve Endüstriyel Cihazlar</title>
-  <meta name="description" content="APH Labs; yüksek hassasiyetli optik ölçüm cihazları, kanallı aerodinamik akış sistemleri ve SS316 çekirdekli endüstriyel parçalayıcılar tasarlar ve üretir.">
+  <title>APH Labs | Tezgah Üstü Endüstriyel Laboratuvar Cihazları</title>
+  <meta name="description" content="APH Labs; Filament Üretimi ve Aerodinamik Test alanlarında açık dijital arayüzlere sahip tezgah üstü endüstriyel laboratuvar cihazları geliştirir.">
   <link rel="canonical" href="https://www.aph-labs.com/">
+  <link rel="alternate" hreflang="tr" href="https://www.aph-labs.com/">
+  <link rel="alternate" hreflang="en" href="https://www.aph-labs.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.aph-labs.com/">
 
-  <!-- Open Graph / Meta -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.aph-labs.com/">
-  <meta property="og:title" content="APH Labs | Hassas Mühendislik ve Endüstriyel Cihazlar">
-  <meta property="og:description" content="APH Labs; yüksek hassasiyetli optik ölçüm cihazları, kanallı aerodinamik akış sistemleri ve SS316 çekirdekli endüstriyel parçalayıcılar tasarlar ve üretir.">
+  <meta property="og:title" content="APH Labs | Tezgah Üstü Endüstriyel Laboratuvar Cihazları">
+  <meta property="og:description" content="APH Labs; Filament Üretimi ve Aerodinamik Test alanlarında açık dijital arayüzlere sahip tezgah üstü endüstriyel laboratuvar cihazları geliştirir.">
   <meta property="og:image" content="https://www.aph-labs.com/assets/img/logo/og_image.png">
-  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NF6G0VFSJZ"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-NF6G0VFSJZ');
-  </script>
+  <link rel="icon" type="image/x-icon" href="/assets/img/logo/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/logo/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/img/logo/aph_icon_square.png">
 
-  <!-- Favicon & Brand Icons -->
-  <link rel="icon" type="image/x-icon" href="assets/img/logo/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/logo/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/logo/favicon-64x64.png">
-  <link rel="apple-touch-icon" href="assets/img/logo/aph_icon_square.png">
-
-  <!-- Fonts (Wix Madefor Display & Text + JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Wix+Madefor+Display:wght@500;600;700;800&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css?v=6">
 </head>
-<body data-base-path="" data-page-title-key="meta_title" data-page-desc-key="meta_desc">
-
-  <!-- ======================================================================
-       1. FIXED GLASS NAVIGATION BAR (AirCar 52px Architecture)
-       ====================================================================== -->
+<body>
   <header class="site-header">
-    <div class="header-inner">
-      <a href="./" class="brand-link" aria-label="APH Labs Ana Sayfa">
-        <img src="assets/img/logo/aph_labs_logo_white.png" alt="APH Labs" class="brand-logo-img">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="APH Labs">
+        <img src="/assets/logo.svg" alt="APH Labs" class="brand-logo">
       </a>
 
-      <nav class="header-nav" aria-label="Ana Menü">
+      <nav class="nav-desktop" aria-label="Main navigation">
         <div class="nav-dropdown">
-          <button type="button" class="nav-link nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true">
-            <span data-i18n="nav_systems">Ürünler</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">
+            <span>Filament Üretimi</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="nav-dropdown-menu">
-            <a href="products/" class="dropdown-item">
-              <span class="dropdown-item-title" data-i18n="nav_all_systems">Tüm Ürünler ve Çözümler</span>
-              <span class="dropdown-item-sub">3 Tescilli Platform • Karşılaştırma Matrisi</span>
+            <a href="/filament-uretimi/" class="dropdown-link">
+              <span class="dropdown-link-title">Filament Üretimi Genel Bakış</span>
+              <span class="dropdown-link-sub">Plastik atıktan kalite kontrollü filamente</span>
             </a>
             <div class="dropdown-divider"></div>
-            <a href="products/optical-filament-gauge/" class="dropdown-item">
-              <span class="dropdown-item-title" data-i18n="p1_title">Optik Filament Çap Ölçüm Cihazı</span>
-              <span class="dropdown-item-sub" data-i18n="nav_p1_sub">0.001 mm Çözünürlük • Çift Eksen</span>
+            <a href="/filament-uretimi/blackbox/" class="dropdown-link">
+              <span class="dropdown-link-title" data-product-name="gauge">BlackBox</span>
+              <span class="dropdown-link-sub" data-product-sub="gauge">Optik Filament Çap Ölçüm Cihazı</span>
             </a>
-            <a href="products/aerodynamic-flow-generator/" class="dropdown-item">
-              <span class="dropdown-item-title" data-i18n="p2_title">Kanallı Aerodinamik Akış Jeneratörü</span>
-              <span class="dropdown-item-sub" data-i18n="nav_p2_sub">2×2 Aktif Matris • 40 m/s</span>
+            <a href="/filament-uretimi/parcalayici/" class="dropdown-link">
+              <span class="dropdown-link-title" data-product-name="shredder">Endüstriyel Parçalayıcı</span>
+              <span class="dropdown-link-sub" data-product-sub="shredder">Tek Şaftlı Endüstriyel Parçalayıcı</span>
             </a>
-            <a href="products/industrial-shredder/" class="dropdown-item">
-              <span class="dropdown-item-title" data-i18n="p3_title">Tek Şaftlı Endüstriyel Parçalayıcı</span>
-              <span class="dropdown-item-sub" data-i18n="nav_p3_sub">52 RPM / 40 Nm • SS316 Çekirdek</span>
+            <a href="/filament-uretimi/ekstruder/" class="dropdown-link">
+              <span class="dropdown-link-title"><span data-product-name="extruder">Filament Ekstrüder</span> <span class="tag-soon">Yakında</span></span>
+              <span class="dropdown-link-sub" data-product-sub="extruder">Filament Ekstrüzyon Hattı</span>
             </a>
           </div>
         </div>
 
-        <a href="#capabilities" class="nav-link" data-i18n="nav_capabilities">Yetkinlikler</a>
-        <a href="#specifications" class="nav-link" data-i18n="nav_specs">Teknik Özellikler</a>
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">
+            <span>Aerodinamik Test</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="/aerodinamik-test/" class="dropdown-link">
+              <span class="dropdown-link-title">Aerodinamik Test Genel Bakış</span>
+              <span class="dropdown-link-sub">Modüler rüzgar ve akış test sistemleri</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="/aerodinamik-test/akis-jeneratoru/" class="dropdown-link">
+              <span class="dropdown-link-title" data-product-name="flow">Aerodinamik Akış Jeneratörü</span>
+              <span class="dropdown-link-sub" data-product-sub="flow">Modüler Kanallı Aerodinamik Akış Jeneratörü</span>
+            </a>
+          </div>
+        </div>
 
-        <a href="order/" class="nav-pill-cta" data-i18n="nav_order_cta">Teklif / Sipariş</a>
-        <a href="#contact" class="nav-pill-cta" data-i18n="nav_contact_cta">İletişim</a>
+        <a href="/hizmetler/" class="nav-link">Hizmetler</a>
+        <a href="/iletisim/" class="nav-link">İletişim</a>
       </nav>
 
-      <button type="button" id="mobileMenuBtn" class="mobile-menu-trigger" data-i18n="nav_menu_btn">Menü</button>
-
-      <div class="header-utils">
-        <button type="button" id="searchOpenBtn" class="icon-util-btn" aria-label="Ara">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-        </button>
-
-        <div class="lang-switch" role="group" aria-label="Dil Seçimi">
-          <button type="button" class="lang-toggle-btn lang-btn-tr active">TR</button>
-          <button type="button" class="lang-toggle-btn lang-btn-en">EN</button>
+      <div class="header-actions">
+        <a href="/teklif/" class="btn btn-primary btn-sm">Teklif al</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <a href="/" class="is-active" hreflang="tr">TR</a>
+          <a href="/en/" class="" hreflang="en">EN</a>
         </div>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Menüyü aç">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Full-Screen Mobile Navigation Dialog -->
-  <div id="mobileNavModal" class="mobile-nav-modal" role="dialog" aria-modal="true" aria-label="Sitede Gezinme">
-    <button type="button" id="mobileNavClose" class="mobile-nav-close" aria-label="Menüyü Kapat">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-    <div class="mobile-nav-links">
-      <a href="order/" data-i18n="nav_order_cta">Teklif / Sipariş</a>
-      <a href="products/" data-i18n="nav_all_systems">Tüm Ürünler ve Çözümler</a>
-      <div class="mobile-nav-sublinks">
-        <a href="products/optical-filament-gauge/" data-i18n="p1_title">Optik Filament Çap Ölçüm Cihazı</a>
-        <a href="products/aerodynamic-flow-generator/" data-i18n="p2_title">Kanallı Aerodinamik Akış Jeneratörü</a>
-        <a href="products/industrial-shredder/" data-i18n="p3_title">Tek Şaftlı Endüstriyel Parçalayıcı</a>
+  <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-label="Menüyü aç">
+    <div class="mobile-acc-item">
+      <button type="button" class="mobile-acc-trigger" aria-expanded="false">
+        <span>Filament Üretimi</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mobile-acc-panel">
+        <a href="/filament-uretimi/">Filament Üretimi Genel Bakış</a>
+        <a href="/filament-uretimi/blackbox/" data-product-name="gauge">BlackBox</a>
+        <a href="/filament-uretimi/parcalayici/" data-product-name="shredder">Endüstriyel Parçalayıcı</a>
+        <a href="/filament-uretimi/ekstruder/"><span data-product-name="extruder">Filament Ekstrüder</span> <span class="tag-soon">Yakında</span></a>
       </div>
-      <a href="#capabilities" data-i18n="nav_capabilities">Yetkinlikler</a>
-      <a href="#specifications" data-i18n="nav_specs">Teknik Özellikler</a>
-      <a href="#contact" data-i18n="nav_contact_cta">İletişim</a>
+    </div>
+
+    <div class="mobile-acc-item">
+      <button type="button" class="mobile-acc-trigger" aria-expanded="false">
+        <span>Aerodinamik Test</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="mobile-acc-panel">
+        <a href="/aerodinamik-test/">Aerodinamik Test Genel Bakış</a>
+        <a href="/aerodinamik-test/akis-jeneratoru/" data-product-name="flow">Aerodinamik Akış Jeneratörü</a>
+      </div>
+    </div>
+
+    <a href="/hizmetler/" class="mobile-direct-link">Hizmetler</a>
+    <a href="/iletisim/" class="mobile-direct-link">İletişim</a>
+
+    <div class="mobile-drawer-footer">
+      <a href="/teklif/" class="btn btn-primary" style="width:100%;">Teklif al</a>
     </div>
   </div>
-
-  <!-- Quick Search Modal -->
-  <div id="searchModal" class="search-modal" role="dialog" aria-modal="true" aria-label="Site İçi Arama">
-    <div class="search-dialog">
-      <div class="search-input-wrap">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input type="search" id="searchInput" class="search-input" placeholder="Ürün, teknik parametre veya yetkinlik arayın..." data-i18n-placeholder="search_placeholder" autocomplete="off">
-      </div>
-      <div id="searchResults" class="search-results"></div>
-    </div>
-  </div>
-
   <main>
-
-    <!-- ====================================================================
-         2. FULL-BLEED HERO BANNER (AirCar Signature Vertical Hierarchy)
-         ==================================================================== -->
-    <section class="hero-aircar">
-      <div class="hero-bg-media" aria-hidden="true">
-        <img src="assets/img/studio/hero-aph-studio.png" alt="" fetchpriority="high">
+    <section class="hero-full" data-hero-videos aria-label="APH Labs Platformları">
+      <div class="hero-full-bg" aria-hidden="true">
+        <video
+          class="hero-full-video"
+          autoplay
+          muted
+          playsinline
+          poster="/assets/img/studio/filament-gauge.png"
+        ></video>
       </div>
-      <div class="hero-bg-scrim" aria-hidden="true"></div>
+      <div class="hero-full-scrim" aria-hidden="true"></div>
 
-      <div class="hero-top-group">
-        <div class="hero-brand-kicker" data-i18n="hero_kicker">APH Labs</div>
-        <h1 class="hero-brand-sub" data-i18n="hero_sub">Hassas Mühendislik &amp; Endüstriyel Sistemler</h1>
-      </div>
-
-      <div class="hero-center-group">
-        <a href="order/" class="hero-giant-cta" data-i18n="hero_giant_cta">TEKLİF &amp; SİPARİŞ</a>
-        <p class="hero-scarcity-meta" data-i18n="hero_scarcity">
-          Özel üretim ve laboratuvar teslimatına açık • 3 Tescilli Mühendislik Platformu
-        </p>
-      </div>
-
-      <div class="hero-bottom-group">
-        <a href="products/" class="hero-secondary-cta" data-i18n="hero_secondary_cta">ÜRÜNLERİ KEŞFET →</a>
-        <div class="hero-quick-links">
-          <a href="products/optical-filament-gauge/" class="hero-chip" data-i18n="hero_jump_p1">Optik Filament Ölçer</a>
-          <a href="products/aerodynamic-flow-generator/" class="hero-chip" data-i18n="hero_jump_p2">Aerodinamik Akış Jeneratörü</a>
-          <a href="products/industrial-shredder/" class="hero-chip" data-i18n="hero_jump_p3">Endüstriyel Parçalayıcı</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         3. 5-COLUMN KEY METRICS STRIP (#FFFFFF)
-         ==================================================================== -->
-    <section class="metrics-band" aria-label="Temel Mühendislik Metrikleri">
-      <div class="container">
-        <div class="metrics-grid reveal">
-          <div class="metric-item">
-            <div class="metric-value">0.001<span class="metric-unit">mm</span></div>
-            <div class="metric-label" data-i18n="m1_lbl">Optik Çap Çözünürlüğü</div>
-          </div>
-          <div class="metric-item">
-            <div class="metric-value">100<span class="metric-unit">Hz</span></div>
-            <div class="metric-label" data-i18n="m2_lbl">Çift Eksen Örnekleme</div>
-          </div>
-          <div class="metric-item">
-            <div class="metric-value">40<span class="metric-unit">m/s</span></div>
-            <div class="metric-label" data-i18n="m3_lbl">Laminer Hava Hızı</div>
-          </div>
-          <div class="metric-item">
-            <div class="metric-value">40<span class="metric-unit">Nm</span></div>
-            <div class="metric-label" data-i18n="m4_lbl">Sürekli Kesme Torku</div>
-          </div>
-          <div class="metric-item">
-            <div class="metric-value">&lt;65<span class="metric-unit">dB</span></div>
-            <div class="metric-label" data-i18n="m5_lbl">Laboratuvar Sessizliği</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         4. INSET 10px-ROUNDED HERO SHOWCASE VIDEO (#FFFFFF)
-         ==================================================================== -->
-    <section class="video-band band-light">
-      <div class="container">
-        <div class="video-frame reveal">
-          <video autoplay muted loop playsinline preload="metadata" poster="assets/img/studio/filament-gauge.png">
-            <source src="assets/video/aph-showcase-main.mp4?v=3" type="video/mp4">
-          </video>
-          <span class="video-caption-tag" data-i18n="vid1_tag">APH LABS • PLATFORM REEL</span>
-          <button type="button" class="video-toggle-btn" aria-label="Videoyu Duraklat"></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         5. EDITORIAL NARRATIVE BLOCK 1 (#FFFFFF)
-         ==================================================================== -->
-    <section class="editorial-band band-light">
-      <div class="container-narrow editorial-center reveal">
-        <h2 class="editorial-title" data-i18n="ed1_title">Yeni Nesil Endüstriyel Mühendislik</h2>
-        <div class="editorial-body">
-          <p data-i18n="ed1_p1">APH Labs; laboratuvar ölçeğindeki çevikliği, ağır sanayi standartlarındaki mekanik dayanıklılıkla birleştiren özgün mühendislik sistemleri geliştirir. Temassız optik metrolojiden aktif aerodinamik simülasyon dizilerine ve cerrahi sınıf SS316 parçalama çekirdeklerine kadar her platform sıfırdan tasarlanır.</p>
-          <p data-i18n="ed1_p2">Geleneksel hantal test tesislerinin ve mekanik aşınmaya mahkûm ölçüm cihazlarının aksine, tüm APH Labs sistemleri doğrudan tezgah üstünde veya üretim hattında yüksek tekrarlanabilirlik, düşük akustik profil ve açık dijital kontrol arayüzleri sunacak şekilde optimize edilmiştir.</p>
-          <p data-i18n="ed1_p3">-20 °C ila +70 °C çalışma sıcaklığı aralığında doğrulanan rijit alüminyum şasiler, gömülü yüksek hızlı DSP algoritmaları ve kapalı çevrim otomasyon desteğiyle fikirden çalışan makineye uçtan uca çözüm sunuyoruz.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         6. INSET DEMO VIDEO 2 — OPTICAL & ACTIVE FLOW (#FFFFFF)
-         ==================================================================== -->
-    <section class="video-band band-light">
-      <div class="container">
-        <div class="video-frame reveal">
-          <video autoplay muted loop playsinline preload="metadata" poster="assets/img/studio/wind-generator-closeup.png">
-            <source src="assets/video/aph-optical-flow-demo.mp4?v=3" type="video/mp4">
-          </video>
-          <span class="video-caption-tag" data-i18n="vid2_tag">OPTİK ÖLÇÜM &amp; AKTİF AKIŞ</span>
-          <button type="button" class="video-toggle-btn" aria-label="Videoyu Duraklat"></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         7. EDITORIAL NARRATIVE BLOCK 2 (#FFFFFF)
-         ==================================================================== -->
-    <section class="editorial-band band-light">
-      <div class="container-narrow editorial-center reveal">
-        <h2 class="editorial-title" data-i18n="ed2_title">Mikrondan Akışkanlar Dinamiğine</h2>
-        <div class="editorial-body">
-          <p data-i18n="ed2_p1">Ekstrüzyon hatlarında tek eksenli ölçüm cihazlarının kaçırdığı ovallik ve boğulma hatalarını 90° ortogonal çift eksenli optik mimariyle 1 mikron çözünürlükte yakalıyoruz; sıcak veya karbon elyaf katkılı aşındırıcı filamentlere sıfır fiziksel temasla.</p>
-          <p data-i18n="ed2_p2">Aerodinamik araştırmalarda ise devasa rüzgar tünellerine ihtiyaç duymadan, Python ve ROS 2 üzerinden milisaniye tepkiyle yönetilen 2×2 aktif fan matrisi ve 3D anti-girdap statorlarıyla laboratuvar masanızda 144 km/s hıza ulaşan doğrusal laminer akış üretiyoruz.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         8. HORIZONTAL FEATURE CAROUSEL 1 — PLATFORMS (#FFFFFF, Sharp Cards)
-         ==================================================================== -->
-    <section id="systems" class="carousel-band band-light" data-carousel>
-      <div class="container">
-        <div class="carousel-header reveal">
-          <div>
-            <span class="carousel-kicker" data-i18n="c1_kicker">TESCİLLİ PLATFORMLAR</span>
-            <h2 class="carousel-heading" data-i18n="c1_title">Hassas Cihazlar ve Endüstriyel Sistemler</h2>
-          </div>
-          <div class="carousel-controls">
-            <button type="button" class="carousel-nav-btn" data-carousel-prev aria-label="Önceki">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-            </button>
-            <button type="button" class="carousel-nav-btn" data-carousel-next aria-label="Sonraki">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="carousel-track">
-        <a href="products/optical-filament-gauge/" class="gallery-card">
-          <img src="assets/img/studio/filament-gauge.png" alt="Optik Filament Çap Ölçüm Cihazı" class="gallery-card-media" loading="lazy">
-          <div class="gallery-card-scrim"></div>
-          <div class="gallery-card-content">
-            <span class="gallery-card-tag" data-i18n="p1_tag">OPTİK ÖLÇÜM &amp; KALİTE KONTROL</span>
-            <h3 class="gallery-card-title" data-i18n="p1_title">Optik Filament Çap Ölçüm Cihazı</h3>
-            <p class="gallery-card-desc" data-i18n="p1_desc">Hassas ekstrüzyon hatları için %100 temassız ortogonal çift eksenli optik ölçüm sistemi. 0.001 mm çözünürlük ve 100 Hz kapalı çevrim takip.</p>
-            <span class="gallery-card-link"><span data-i18n="btn_view_product">Ürün Sayfasını İncele</span> →</span>
-          </div>
-        </a>
-
-        <a href="products/aerodynamic-flow-generator/" class="gallery-card">
-          <img src="assets/img/studio/wind-generator.png" alt="Kanallı Aerodinamik Akış Jeneratörü" class="gallery-card-media" loading="lazy">
-          <div class="gallery-card-scrim"></div>
-          <div class="gallery-card-content">
-            <span class="gallery-card-tag" data-i18n="p2_tag">AERODİNAMİK SİMÜLASYON &amp; AKIŞ SİSTEMLERİ</span>
-            <h3 class="gallery-card-title" data-i18n="p2_title">Kanallı Aerodinamik Akış Jeneratörü</h3>
-            <p class="gallery-card-desc" data-i18n="p2_desc">2×2 çoklu fan aktif akış matrisi, 40 m/s laminer hız, çıkış 3D anti-girdap statorları ve Python / ROS 2 dijital kontrol API.</p>
-            <span class="gallery-card-link"><span data-i18n="btn_view_product">Ürün Sayfasını İncele</span> →</span>
-          </div>
-        </a>
-
-        <a href="products/industrial-shredder/" class="gallery-card">
-          <img src="assets/img/studio/industrial-shredder.png" alt="Tek Şaftlı Endüstriyel Parçalayıcı" class="gallery-card-media" loading="lazy">
-          <div class="gallery-card-scrim"></div>
-          <div class="gallery-card-content">
-            <span class="gallery-card-tag" data-i18n="p3_tag">ENDÜSTRİYEL İŞLEME &amp; GERİ DÖNÜŞÜM</span>
-            <h3 class="gallery-card-title" data-i18n="p3_title">Tek Şaftlı Endüstriyel Parçalayıcı</h3>
-            <p class="gallery-card-desc" data-i18n="p3_desc">52 RPM / 40 Nm yüksek torklu soğuk kesim, SS316 paslanmaz çelik çekirdek ve &lt; 65 dB ultra sessiz laboratuvar profili.</p>
-            <span class="gallery-card-link"><span data-i18n="btn_view_product">Ürün Sayfasını İncele</span> →</span>
-          </div>
-        </a>
-
-        <a href="order/" class="gallery-card">
-          <img src="assets/img/studio/shredder-core.png" alt="SS316 Paslanmaz Çelik Kesici Çekirdek" class="gallery-card-media" loading="lazy">
-          <div class="gallery-card-scrim"></div>
-          <div class="gallery-card-content">
-            <span class="gallery-card-tag">KONFİGÜRATÖR &amp; ÖZEL İMALAT</span>
-            <h3 class="gallery-card-title" data-i18n="cfg_title">Sistem Konfigüratörü</h3>
-            <p class="gallery-card-desc" data-i18n="cfg_sub">Platformunuzu seçin, entegrasyon seçeneklerini belirleyin ve doğrudan mühendislik teklifi oluşturun.</p>
-            <span class="gallery-card-link"><span data-i18n="btn_configure">Yapılandır &amp; Teklif Al</span> →</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         9. DEEP BURGUNDY BAND BEGINS (Mechanical Architecture & Craft)
-         ==================================================================== -->
-    <div style="background: var(--bg-dark); padding-top: clamp(48px, 6vw, 88px); padding-bottom: clamp(48px, 6vw, 88px);">
-
-      <!-- Studio Engineering Reel -->
-      <section class="video-band band-dark">
+      <div class="hero-full-content">
         <div class="container">
-          <div class="video-frame reveal">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/img/studio/shredder-core.png">
-              <source src="assets/video/aph-cgi-engineering.mp4?v=3" type="video/mp4">
-            </video>
-            <span class="video-caption-tag" data-i18n="vid3_tag">ENDÜSTRİYEL TASARIM &amp; MEKANİK HASSASİYET</span>
-            <button type="button" class="video-toggle-btn" aria-label="Videoyu Duraklat"></button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Editorial Text Block 3 -->
-      <section class="editorial-band band-dark">
-        <div class="container-narrow editorial-center reveal">
-          <h2 class="editorial-title" data-i18n="ed3_title">Tasarımdan Gerçeğe</h2>
-          <div class="editorial-body">
-            <p data-i18n="ed3_p1">Her APH Labs makinesi üretime geçmeden önce hassas CNC mekanik işleme, tolerans yığılım kontrolü ve çok eksenli laboratuvar kalibrasyon aşamalarından geçer.</p>
-            <p data-i18n="ed3_p2">SS316 paslanmaz çelik kesici çekirdekten 90° ortogonal optik gövdeye ve 3D anti-girdap statorlu 2×2 akış dizisine kadar her parça uzun ömürlü sürekli çalışma için üretilir.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Dark Carousel: Mechanical Architecture & Studio Detail -->
-      <section class="carousel-band band-dark" data-carousel>
-        <div class="container">
-          <div class="carousel-header reveal">
-            <div>
-              <span class="carousel-kicker" data-i18n="c2_kicker">MEKANİK MİMARİ &amp; İŞÇİLİK</span>
-              <h2 class="carousel-heading" data-i18n="c2_title">SS316 Çekirdek ve Modüler Şasi Mühendisliği</h2>
-            </div>
-            <div class="carousel-controls">
-              <button type="button" class="carousel-nav-btn" data-carousel-prev aria-label="Önceki">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-              </button>
-              <button type="button" class="carousel-nav-btn" data-carousel-next aria-label="Sonraki">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-              </button>
+          <div class="hero-full-inner">
+            <div class="eyebrow">APH Labs · Geliştirdiğimiz platformlar</div>
+            <h1>Tezgah üstü endüstriyel laboratuvar cihazları</h1>
+            <p class="lead">APH Labs; laboratuvar ölçeğindeki çevikliği, ağır sanayi standartlarındaki mekanik dayanıklılık ve açık dijital arayüzlerle birleştiren özgün mühendislik sistemleri geliştirir.</p>
+            <div class="btn-group">
+              <a href="#urunler" class="btn btn-secondary">Çözümleri keşfet</a>
+              <a href="/teklif/" class="btn btn-primary">Teklif al</a>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="carousel-track">
-          <article class="gallery-card">
-            <img src="assets/img/studio/shredder-core.png" alt="SS316 Paslanmaz Kesici Çekirdek" class="gallery-card-media" loading="lazy">
-            <div class="gallery-card-scrim"></div>
-            <div class="gallery-card-content">
-              <span class="gallery-card-tag" data-i18n="c2_s1_tag">SS316 KESİCİ ÇEKİRDEK</span>
-              <h3 class="gallery-card-title" data-i18n="c2_s1_title">Cerrahi Sınıf Paslanmaz Çelik Rotor</h3>
-              <p class="gallery-card-desc" data-i18n="c2_s1_desc">CNC ve lazer hassas işlenmiş 4.0 mm diş aralıklı çok kancalı rotor; korozif ve aşındırıcı teknik polimerleri ısıtmadan soğuk kesimle parçalar.</p>
-            </div>
-          </article>
-
-          <article class="gallery-card">
-            <img src="assets/img/studio/industrial-shredder.png" alt="Tezgah Üstü Endüstriyel Parçalayıcı" class="gallery-card-media" loading="lazy">
-            <div class="gallery-card-scrim"></div>
-            <div class="gallery-card-content">
-              <span class="gallery-card-tag" data-i18n="c2_s2_tag">TEZGAH ÜSTÜ ENDÜSTRİYEL GÖVDE</span>
-              <h3 class="gallery-card-title" data-i18n="c2_s2_title">Tam Yükte 65 dB Altında Sessiz Çalışma</h3>
-              <p class="gallery-card-desc" data-i18n="c2_s2_desc">52 RPM düşük devirde 40 Nm sürekli tork üreten indüksiyon tahriki ve yalıtımlı çelik gövde, laboratuvar ortamında konforlu kullanım sunar.</p>
-            </div>
-          </article>
-
-          <article class="gallery-card">
-            <img src="assets/img/studio/wind-generator-closeup.png" alt="3D Anti-Girdap Statorlu 2x2 Aktif Fan Matrisi" class="gallery-card-media" loading="lazy">
-            <div class="gallery-card-scrim"></div>
-            <div class="gallery-card-content">
-              <span class="gallery-card-tag" data-i18n="c2_s3_tag">3D ANTİ-GİRDAP STATORLARI</span>
-              <h3 class="gallery-card-title" data-i18n="c2_s3_title">40 m/s Doğrusal Laminer Akış</h3>
-              <p class="gallery-card-desc" data-i18n="c2_s3_desc">2×2 aktif fan matrisi ve altıgen akış şartlandırma petekleri, pitot kalibrasyonu ve İHA HIL rüzgar testleri için homojen akış oluşturur.</p>
-            </div>
-          </article>
-
-          <article class="gallery-card">
-            <img src="assets/img/studio/hero-aph-studio.png" alt="Ortogonal Çift Eksen Optik Ölçüm Gövdesi" class="gallery-card-media" loading="lazy">
-            <div class="gallery-card-scrim"></div>
-            <div class="gallery-card-content">
-              <span class="gallery-card-tag" data-i18n="c2_s4_tag">ORTOGONAL OPTİK MİMARİ</span>
-              <h3 class="gallery-card-title" data-i18n="c2_s4_title">0.001 mm Temassız Çift Eksen Ölçüm</h3>
-              <p class="gallery-card-desc" data-i18n="c2_s4_desc">Rijit işlenmiş alüminyum gövde ve dahili OLED ekran ile 100 Hz hızda gerçek X/Y çap ve ovallik takibi.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-    </div>
-    <!-- END DARK CHARCOAL BAND -->
-
-    <!-- ====================================================================
-         10. WHITE BAND RESUMES — CORE COMPETENCIES ROUNDED CAROUSEL
-         ==================================================================== -->
-    <section id="capabilities" class="carousel-band band-light carousel-rounded" style="padding-top: clamp(56px, 7vw, 96px);" data-carousel>
-      <div class="container">
-        <div class="carousel-header reveal">
-          <div>
-            <span class="carousel-kicker" data-i18n="c4_kicker">KURUMSAL YETKİNLİKLER</span>
-            <h2 class="carousel-heading" data-i18n="c4_title">Uçtan Uca Mühendislik ve Özel İmalat</h2>
-          </div>
-          <div class="carousel-controls">
-            <button type="button" class="carousel-nav-btn" data-carousel-prev aria-label="Önceki">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      <div class="hero-dock">
+        <div class="container" style="padding:0;">
+          <div class="hero-dock-grid">
+            <button type="button" class="hero-dock-tab" data-video-src="/assets/video/product-filament.mp4" data-poster="/assets/img/studio/filament-gauge.png" aria-pressed="true">
+              <span class="hero-dock-bar"><span class="hero-dock-progress"></span></span>
+              <span class="hero-dock-num">01 · Filament Üretimi</span>
+              <span class="hero-dock-title" data-product-name="gauge">BlackBox</span>
+              <span class="hero-dock-sub">Optik Filament Çap Ölçüm Cihazı · 0.001 mm · 100 Hz</span>
+              <a href="/filament-uretimi/blackbox/" class="hero-dock-action">İncele →</a>
             </button>
-            <button type="button" class="carousel-nav-btn" data-carousel-next aria-label="Sonraki">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+
+            <button type="button" class="hero-dock-tab" data-video-src="/assets/video/product-shredder.mp4" data-poster="/assets/img/studio/industrial-shredder.png" aria-pressed="false">
+              <span class="hero-dock-bar"><span class="hero-dock-progress"></span></span>
+              <span class="hero-dock-num">02 · Filament Üretimi</span>
+              <span class="hero-dock-title" data-product-name="shredder">Endüstriyel Parçalayıcı</span>
+              <span class="hero-dock-sub">Tek Şaftlı SS316 · 52 RPM / 40 Nm · &lt; 65 dB</span>
+              <a href="/filament-uretimi/parcalayici/" class="hero-dock-action">İncele →</a>
+            </button>
+
+            <button type="button" class="hero-dock-tab" data-video-src="/assets/video/product-aero.mp4" data-poster="/assets/img/studio/wind-generator.png" aria-pressed="false">
+              <span class="hero-dock-bar"><span class="hero-dock-progress"></span></span>
+              <span class="hero-dock-num">03 · Aerodinamik Test</span>
+              <span class="hero-dock-title" data-product-name="flow">Aerodinamik Akış Jeneratörü</span>
+              <span class="hero-dock-sub">Modüler 2×1'den 4×4'e · 40 m/s Laminer Akış</span>
+              <a href="/aerodinamik-test/akis-jeneratoru/" class="hero-dock-action">İncele →</a>
             </button>
           </div>
         </div>
       </div>
-
-      <div class="carousel-track">
-        <article class="competency-card">
-          <div>
-            <span class="competency-num">01 / CAD</span>
-            <h3 class="competency-title" style="margin-top: 12px;" data-i18n="cap_1_title">Parametrik CAD &amp; Mekanik Mühendislik</h3>
-          </div>
-          <p class="competency-desc" data-i18n="cap_1_desc">Endüstriyel makineler için 3D katı modelleme, kinematik mekanizmalar, tolerans yığılım analizi ve DFM/DFA optimizasyonu.</p>
-        </article>
-
-        <article class="competency-card">
-          <div>
-            <span class="competency-num">02 / CFD</span>
-            <h3 class="competency-title" style="margin-top: 12px;" data-i18n="cap_2_title">Aerodinamik Simülasyon &amp; Akış Araştırmaları</h3>
-          </div>
-          <p class="competency-desc" data-i18n="cap_2_desc">Hesaplamalı akışkanlar dinamiği (CFD), çoklu fan akış matrisi senkronizasyonu, sınır tabaka çalışmaları ve anti-girdap şartlandırma.</p>
-        </article>
-
-        <article class="competency-card">
-          <div>
-            <span class="competency-num">03 / OPTICS</span>
-            <h3 class="competency-title" style="margin-top: 12px;" data-i18n="cap_3_title">Temassız Optik Ölçüm &amp; Muayene Cihazları</h3>
-          </div>
-          <p class="competency-desc" data-i18n="cap_3_desc">Ortogonal çift eksenli ölçüm, sub-mikron kenar algılama algoritmaları, telecentric aydınlatma ve anlık ovallik takibi.</p>
-        </article>
-
-        <article class="competency-card">
-          <div>
-            <span class="competency-num">04 / DSP</span>
-            <h3 class="competency-title" style="margin-top: 12px;" data-i18n="cap_4_title">Gömülü Sistemler &amp; Yüksek Hızlı DSP Yazılımı</h3>
-          </div>
-          <p class="competency-desc" data-i18n="cap_4_desc">Gerçek zamanlı DSP sinyal işleme, optik sensör sürücüleri ve endüstriyel haberleşme mimarileri (CAN, UART, RS-485, Ethernet).</p>
-        </article>
-
-        <article class="competency-card">
-          <div>
-            <span class="competency-num">05 / CONTROL</span>
-            <h3 class="competency-title" style="margin-top: 12px;" data-i18n="cap_5_title">Endüstriyel Otomasyon &amp; Kapalı Çevrim Kontrol</h3>
-          </div>
-          <p class="competency-desc" data-i18n="cap_5_desc">Gerçek zamanlı hat senkronizasyonu, ekstrüder çekici hızı ve vida devri otomatik PID regülasyonu ve sensör geri besleme döngüleri.</p>
-        </article>
-
-        <article class="competency-card">
-          <div>
-            <span class="competency-num">06 / TURNKEY</span>
-            <h3 class="competency-title" style="margin-top: 12px;" data-i18n="cap_6_title">Özel Anahtar Teslim Makine &amp; Prototipleme</h3>
-          </div>
-          <p class="competency-desc" data-i18n="cap_6_desc">Fikirden çalışan makineye kuruma özel mekanik tasarım, hızlı yinelemeli prototipleme, tezgah üstü laboratuvar cihazları.</p>
-        </article>
-      </div>
     </section>
 
-    <!-- ====================================================================
-         11. FULL-BLEED PANORAMIC BANNER + LEFT-ALIGNED MANIFESTO
-         ==================================================================== -->
-    <section class="manifesto-band">
-      <div class="manifesto-photo-wrap reveal">
-        <img src="assets/img/studio/wind-generator-closeup.png" alt="APH Labs 2x2 Aktif Aerodinamik Akış Dizisi" loading="lazy">
-      </div>
-      <div class="container manifesto-copy reveal">
-        <h2 class="manifesto-title" data-i18n="man_title">Mühendislik Sizinle Başlar.</h2>
-        <p class="manifesto-lead" data-i18n="man_lead">Standart laboratuvar platformlarından kuruma özel anahtar teslim otomasyon makinelerine kadar; her toleransı, her akış profilini ve her kontrol döngüsünü birlikte inşa ediyoruz.</p>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         12. TECHNICAL SPECIFICATIONS MATRIX (AirCar Hairline Spec Sheet)
-         ==================================================================== -->
-    <section id="specifications" class="specs-band">
+    <section id="urunler" class="section section-surface">
       <div class="container">
-        <div class="specs-header reveal">
-          <div>
-            <span class="carousel-kicker" data-i18n="specs_kicker">MÜHENDİSLİK VERİ SAYFASI</span>
-            <h2 class="specs-title" data-i18n="specs_title">APH Labs Platform Özellikleri</h2>
-          </div>
-
-          <div class="spec-tabs" role="tablist" aria-label="Platform Teknik Özellikleri">
-            <button type="button" class="spec-tab-btn is-active" role="tab" aria-selected="true" data-spec-tab="filament" data-i18n="p1_short">Optik Filament Ölçer</button>
-            <button type="button" class="spec-tab-btn" role="tab" aria-selected="false" data-spec-tab="aero" data-i18n="p2_short">Aerodinamik Akış Jeneratörü</button>
-            <button type="button" class="spec-tab-btn" role="tab" aria-selected="false" data-spec-tab="shredder" data-i18n="p3_short">Endüstriyel Parçalayıcı</button>
-          </div>
+        <div class="section-header">
+          <div class="eyebrow">Uygulama Alanları</div>
+          <h2>İki ana alanda odaklanmış mühendislik çözümleri</h2>
         </div>
 
-        <!-- TAB PANEL 1: Optical Filament Gauge -->
-        <div class="spec-panel is-active" data-spec-panel="filament">
-          <div class="spec-groups">
-            <div>
-              <h3 class="spec-group-title" data-i18n="spec_grp_metrology">Metroloji &amp; Optik</h3>
-              <div class="spec-row"><span class="spec-key" data-i18n="s1_k1">Ölçüm Prensibi</span><span class="spec-val" data-i18n="s1_v1">%100 Temassız Ortogonal Çift Eksen (90° Açı)</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s1_k2">Hedef Filament Çapı</span><span class="spec-val" data-i18n="s1_v2">1.75 mm Nominal (0.5 mm – 3.5 mm Ayarlanabilir)</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s1_k3">Çözünürlük &amp; Tekrarlanabilirlik</span><span class="spec-val" data-i18n="s1_v3">0.001 mm (1 µm) / ±0.001 mm (±1 µm)</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s1_k4">Mutlak Doğruluk</span><span class="spec-val" data-i18n="s1_v4">±0.003 mm (±3 µm)</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s1_k5">Geometri Takibi</span><span class="spec-val" data-i18n="s1_v5">Anlık X/Y Çapı, Gerçek Ovallik Oranı, Dairesellik Sapması</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s1_k6">Sensörler &amp; Optik</span><span class="spec-val" data-i18n="s1_v6">Çift Senkron CMOS Makine Görüsü + Makro Lensler</span></div>
+        <div class="grid-2 reveal">
+          <article class="card">
+            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v5M12 15v5"/></svg></div>
+            <div class="eyebrow">Filament Üretimi</div>
+            <h3>Plastik atıktan kalite kontrollü filamente</h3>
+            <p class="text-muted">Polimer parçalama, ekstrüzyon ve temassız çift eksenli optik çap ölçümünü tek bir kapalı çevrim laboratuvar hattında birleştiren modüler sistemler.</p>
+            <ul class="card-list">
+              <li><strong data-product-name="gauge">BlackBox</strong> — Optik Filament Çap Ölçüm Cihazı</li>
+              <li><strong data-product-name="shredder">Endüstriyel Parçalayıcı</strong> — Tek Şaftlı Endüstriyel Parçalayıcı</li>
+              <li><strong data-product-name="extruder">Filament Ekstrüder</strong> <span class="tag-soon">Geliştirme aşamasında</span></li>
+            </ul>
+            <div class="card-footer btn-group">
+              <a href="/filament-uretimi/" class="btn btn-dark">Filament Üretimi çözümleri →</a>
             </div>
+          </article>
 
-            <div>
-              <h3 class="spec-group-title" data-i18n="spec_grp_control">Bağlantı, Kontrol &amp; Gövde</h3>
-              <div class="spec-row"><span class="spec-key" data-i18n="s1_k7">Aydınlatma Kademesi</span><span class="spec-val" data-i18n="s1_v7">Çift Difüzörlü Telecentric LED Arka Aydınlatma</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s1_k8">Örnekleme Hızı</span><span class="spec-val" data-i18n="s1_v8">100 Hz'e Kadar Sürekli Çift Düzlem Ölçümü</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s1_k9">Bağlantı &amp; Veri Kaydı</span><span class="spec-val" data-i18n="s1_v9">USB (Sanal COM) / UART / CAN / Ethernet, Zaman Damgalı CSV</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s1_k10">Süreç Kontrolü</span><span class="spec-val" data-i18n="s1_v10">Çekici Hızı / Ekstrüder Vidası Kapalı Çevrim PID Desteği</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s1_k11">Gövde Yapısı</span><span class="spec-val" data-i18n="s1_v11">Rijit Alüminyum Optik Şasi (2020/3030 Profil Montajı)</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s1_k12">Çalışma Sıcaklığı</span><span class="spec-val" data-i18n="s1_v12">-20 °C ila +70 °C</span></div>
+          <article class="card">
+            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h13a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h9a2 2 0 1 1-2 2"/></svg></div>
+            <div class="eyebrow">Aerodinamik Test</div>
+            <h3>Tezgah üstü modüler rüzgar ve akış sistemleri</h3>
+            <p class="text-muted">Devasa rüzgar tünellerine ihtiyaç duymadan Python ve ROS 2 üzerinden yönetilen, 40 m/s hıza kadar doğrusal laminer hava akışı üreten modüler akış panelleri.</p>
+            <ul class="card-list">
+              <li><strong data-product-name="flow">Aerodinamik Akış Jeneratörü</strong> — Modüler Kanallı Aerodinamik Akış Jeneratörü</li>
+            </ul>
+            <div><span class="card-meta-pill">9 farklı konfigürasyon · 2×1'den 4×4'e</span></div>
+            <div class="card-footer btn-group">
+              <a href="/aerodinamik-test/" class="btn btn-dark">Aerodinamik Test çözümleri →</a>
+              <a href="/aerodinamik-test/akis-jeneratoru/#konfigurator" class="btn btn-secondary">Konfigürasyon seç</a>
             </div>
-          </div>
-
-          <aside class="spec-visual-col">
-            <div class="spec-blueprint-box">
-              <img src="assets/img/studio/filament-gauge.png" alt="Optik Filament Çap Ölçüm Cihazı" loading="lazy">
-              <div class="spec-blueprint-caption">
-                <span data-i18n="spec_cad_label">Endüstriyel Şasi • -20 °C ila +70 °C</span>
-                <a href="products/optical-filament-gauge/" style="color: var(--accent-blue); font-weight: 600;" data-i18n="spec_view_full">Tam Ürün Sayfası →</a>
-              </div>
-            </div>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <a href="order/?platform=filament" class="btn-solid-black" style="flex:1;" data-i18n="btn_configure">Yapılandır &amp; Teklif Al</a>
-              <a href="products/" class="btn-outline-dark" data-i18n="btn_compare_all">Tüm Ürünleri Karşılaştır</a>
-            </div>
-          </aside>
-        </div>
-
-        <!-- TAB PANEL 2: Ducted Aerodynamic Flow Generator -->
-        <div class="spec-panel" data-spec-panel="aero">
-          <div class="spec-groups">
-            <div>
-              <h3 class="spec-group-title" data-i18n="spec_grp_aero">Akış &amp; Aerodinamik</h3>
-              <div class="spec-row"><span class="spec-key" data-i18n="s2_k1">Matris Mimarisi</span><span class="spec-val" data-i18n="s2_v1">2×2 Çoklu Fan Aktif Akış Matrisi (4 Senkronize Ünite)</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s2_k2">Maksimum Hava Hızı</span><span class="spec-val" data-i18n="s2_v2">40 m/s'ye Kadar (144 km/h / ~78 kts)</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s2_k3">Hız Kontrol Edilebilirliği</span><span class="spec-val" data-i18n="s2_v3">Laminer Başlangıçtan Zirve Hıza Kademesiz Regülasyon</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s2_k4">Akış Şartlandırma</span><span class="spec-val" data-i18n="s2_v4">Çıkış 3D Aerodinamik Anti-Girdap Statorları</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s2_k6">Çalışma Modları</span><span class="spec-val" data-i18n="s2_v6">Sabit Hız, Otomatik Rampa, Dinamik Darbe (Gust), Adımlı Rüzgar</span></div>
-            </div>
-
-            <div>
-              <h3 class="spec-group-title" data-i18n="spec_grp_drive">Tahrik, Kontrol &amp; Şasi</h3>
-              <div class="spec-row"><span class="spec-key" data-i18n="s2_k5">Tahrik Sistemi</span><span class="spec-val" data-i18n="s2_v5">Yüksek Verimli Fırçasız Motorlar + Dijital ESC</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s2_k7">Dijital Kontrol Arayüzü</span><span class="spec-val" data-i18n="s2_v7">UART / PWM / CAN / USB (Python ve ROS 2 API)</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s2_k8">Şasi Yapısı</span><span class="spec-val" data-i18n="s2_v8">Rijit Sigma Alüminyum Profil, Modüler T-Kanal Raylar</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s2_k9">Güvenlik Koruması</span><span class="spec-val" data-i18n="s2_v9">Giriş ve Çıkış Yabancı Cisim (FOD) Izgaraları</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s2_k10">Hedef Uygulamalar</span><span class="spec-val" data-i18n="s2_v10">Pervane Testleri, Pitot Kalibrasyonu, İHA HIL Simülasyonu</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s2_k11">Çalışma Sıcaklığı</span><span class="spec-val" data-i18n="s2_v11">-20 °C ila +70 °C</span></div>
-            </div>
-          </div>
-
-          <aside class="spec-visual-col">
-            <div class="spec-blueprint-box">
-              <img src="assets/img/studio/wind-generator.png" alt="Kanallı Aerodinamik Akış Jeneratörü" loading="lazy">
-              <div class="spec-blueprint-caption">
-                <span data-i18n="spec_cad_label">Endüstriyel Şasi • -20 °C ila +70 °C</span>
-                <a href="products/aerodynamic-flow-generator/" style="color: var(--accent-blue); font-weight: 600;" data-i18n="spec_view_full">Tam Ürün Sayfası →</a>
-              </div>
-            </div>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <a href="order/?platform=aero" class="btn-solid-black" style="flex:1;" data-i18n="btn_configure">Yapılandır &amp; Teklif Al</a>
-              <a href="products/" class="btn-outline-dark" data-i18n="btn_compare_all">Tüm Ürünleri Karşılaştır</a>
-            </div>
-          </aside>
-        </div>
-
-        <!-- TAB PANEL 3: Single-Shaft Industrial Shredder -->
-        <div class="spec-panel" data-spec-panel="shredder">
-          <div class="spec-groups">
-            <div>
-              <h3 class="spec-group-title" data-i18n="spec_grp_cutting">Kesme Mimarisi &amp; Performans</h3>
-              <div class="spec-row"><span class="spec-key" data-i18n="s3_k2">Hız &amp; Tork Derecesi</span><span class="spec-val" data-i18n="s3_v2">52 RPM Düşük Devir Kesme, 40 Nm Sürekli Tork</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s3_k3">Kesici Mimarisi</span><span class="spec-val" data-i18n="s3_v3">Tek Şaftlı Rotor + Hassas İşlenmiş Sabit Karşı Bıçaklar</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s3_k4">Bıçak Malzemesi</span><span class="spec-val" data-i18n="s3_v4">Birinci Sınıf SS316 Paslanmaz Çelik</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s3_k5">Diş Adımı &amp; Parça Boyutu</span><span class="spec-val" data-i18n="s3_v5">4.0 mm Hassas Açıklık (~4 mm Homojen Granül)</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s3_k6">Kesme Haznesi</span><span class="spec-val" data-i18n="s3_v6">160 × 140 × 110 mm (Çok Kancalı Otomatik Çekiş)</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s3_k7">İşleme Kapasitesi</span><span class="spec-val" data-i18n="s3_v7">2–6 kg/saat (Geometri ve Polimere Bağlı)</span></div>
-            </div>
-
-            <div>
-              <h3 class="spec-group-title" data-i18n="spec_grp_power">Motor, Güvenlik &amp; Uyumluluk</h3>
-              <div class="spec-row"><span class="spec-key" data-i18n="s3_k1">Motor &amp; Güç Kaynağı</span><span class="spec-val" data-i18n="s3_v1">Tek Faz Endüstriyel AC İndüksiyon Motoru, 220V AC / 50 Hz</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s3_k8">Maksimum Et Kalınlığı</span><span class="spec-val" data-i18n="s3_v8">3.5 mm'ye Kadar Rijit Yapısal Kesit</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s3_k9">Uyumlu Polimerler</span><span class="spec-val" data-i18n="s3_v9">PLA, PETG, ABS, PA/Naylon, PP, HDPE, LDPE, PS</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s3_k10">Çıkış Elek Filtresi</span><span class="spec-val" data-i18n="s3_v10">Değiştirilebilir Delikli Paslanmaz Elek (4–5 mm)</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s3_k11">Çalışma &amp; Güvenlik</span><span class="spec-val" data-i18n="s3_v11">İleri / Dur / Anlık Geri Şalteri + Sıkışma Tahliyesi</span></div>
-              <div class="spec-row"><span class="spec-key" data-i18n="s3_k12">Akustik Ses Seviyesi</span><span class="spec-val" data-i18n="s3_v12">&lt; 65 dB (Laboratuvar ve Ofis Uyumlu)</span></div>
-            </div>
-          </div>
-
-          <aside class="spec-visual-col">
-            <div class="spec-blueprint-box">
-              <img src="assets/img/studio/industrial-shredder.png" alt="Tek Şaftlı Endüstriyel Parçalayıcı" loading="lazy">
-              <div class="spec-blueprint-caption">
-                <span data-i18n="spec_cad_label">Endüstriyel Şasi • -20 °C ila +70 °C</span>
-                <a href="products/industrial-shredder/" style="color: var(--accent-blue); font-weight: 600;" data-i18n="spec_view_full">Tam Ürün Sayfası →</a>
-              </div>
-            </div>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <a href="order/?platform=shredder" class="btn-solid-black" style="flex:1;" data-i18n="btn_configure">Yapılandır &amp; Teklif Al</a>
-              <a href="products/" class="btn-outline-dark" data-i18n="btn_compare_all">Tüm Ürünleri Karşılaştır</a>
-            </div>
-          </aside>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================================
-         13. DIRECT ENGINEERING INQUIRY (#FFFFFF, AirCar #F0F0F0 Inputs)
-         ==================================================================== -->
-    <section id="contact" class="contact-band">
+    <section class="section section-dark">
       <div class="container">
-        <div class="contact-grid reveal">
-          <div>
-            <span class="carousel-kicker" data-i18n="contact_kicker">DOĞRUDAN MÜHENDİSLİK İLETİŞİMİ</span>
-            <h2 class="specs-title" style="margin-bottom: 16px;" data-i18n="contact_title">Projeniz İçin Mühendislik Ekibimizle Görüşün</h2>
-            <p style="color: var(--ink-muted); font-size: 16px; line-height: 1.65; max-width: 48ch;" data-i18n="contact_desc">
-              Standart platform teklifleri, laboratuvar demoları veya kuruma özel anahtar teslim makine tasarımları için doğrudan bizimle bağlantı kurun.
-            </p>
+        <div class="section-header">
+          <div class="eyebrow">Filament Üretim Döngüsü</div>
+          <h2>Plastik atıktan kalite kontrollü filamente kesintisiz zincir</h2>
+        </div>
 
-            <div class="contact-meta-list">
-              <div class="contact-meta-row">
-                <span class="contact-meta-label" data-i18n="contact_email_lbl">Doğrudan E-posta</span>
-                <a href="mailto:info@aphlaboratories.com" class="contact-meta-val">info@aphlaboratories.com</a>
-              </div>
-              <div class="contact-meta-row">
-                <span class="contact-meta-label" data-i18n="contact_domain_lbl">Resmi Alan Adı</span>
-                <span class="contact-meta-val">www.aph-labs.com</span>
-              </div>
-            </div>
+        <div class="loop-track reveal">
+          <div class="loop-step">
+            <span class="loop-step-num">01 · Girdi</span>
+            <div class="loop-step-title">Plastik atık</div>
+            <p class="loop-step-desc">Hatalı 3D baskılar, destek yapıları ve teknik polimer fireleri (PLA, PETG, ABS, PA).</p>
           </div>
 
-          <div>
-            <form id="contactForm" class="aircar-form">
-              <div class="field-group">
-                <label class="field-label" for="formTargetMachine" data-i18n="form_machine_label">İlgilendiğiniz Sistem</label>
-                <select id="formTargetMachine" name="Target System" class="aircar-input">
-                  <option value="Optik Filament Çap Ölçüm Cihazı" data-i18n="form_machine_opt1">Optik Filament Çap Ölçüm Cihazı</option>
-                  <option value="Kanallı Aerodinamik Akış Jeneratörü" data-i18n="form_machine_opt2">Kanallı Aerodinamik Akış Jeneratörü</option>
-                  <option value="Tek Şaftlı Endüstriyel Parçalayıcı" data-i18n="form_machine_opt3">Tek Şaftlı Endüstriyel Parçalayıcı</option>
-                  <option value="Özel Mühendislik Danışmanlığı / Anahtar Teslim Proje" data-i18n="form_machine_opt4">Özel Mühendislik Danışmanlığı / Anahtar Teslim Proje</option>
-                </select>
-              </div>
+          <a href="/filament-uretimi/parcalayici/" class="loop-step">
+            <span class="loop-step-num">02 · Kırma</span>
+            <div class="loop-step-title" data-product-name="shredder">Endüstriyel Parçalayıcı</div>
+            <p class="loop-step-desc">SS316 çekirdek ve 52 RPM / 40 Nm soğuk kesim ile ~4 mm homojen granül.</p>
+            <span class="loop-step-link">İncele →</span>
+          </a>
 
-              <div class="form-row-2">
-                <div class="field-group">
-                  <label class="field-label" for="formFullName" data-i18n="form_name_label">Adınız Soyadınız</label>
-                  <input type="text" id="formFullName" name="Full Name" required class="aircar-input" placeholder="Adınız ve Soyadınız" data-i18n-placeholder="form_name_placeholder">
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="formCompany" data-i18n="form_company_label">Firma / Kurum</label>
-                  <input type="text" id="formCompany" name="Company" required class="aircar-input" placeholder="Firma veya Üniversite Adı" data-i18n-placeholder="form_company_placeholder">
-                </div>
-              </div>
+          <a href="/filament-uretimi/ekstruder/" class="loop-step is-dashed">
+            <span class="loop-step-num">03 · Ekstrüzyon</span>
+            <div class="loop-step-title" data-product-name="extruder">Filament Ekstrüder</div>
+            <div><span class="badge-dev">Geliştirme aşamasında</span></div>
+            <p class="loop-step-desc">Granülden tezgah üstü filament ekstrüzyon hattı.</p>
+            <span class="loop-step-link">Haberdar ol →</span>
+          </a>
 
-              <div class="field-group">
-                <label class="field-label" for="formEmail" data-i18n="form_email_label">E-posta Adresi</label>
-                <input type="email" id="formEmail" name="Email" required class="aircar-input" placeholder="muhendislik@firma.com" data-i18n-placeholder="form_email_placeholder">
-              </div>
+          <a href="/filament-uretimi/blackbox/" class="loop-step">
+            <span class="loop-step-num">04 · Metroloji</span>
+            <div class="loop-step-title" data-product-name="gauge">BlackBox</div>
+            <p class="loop-step-desc">0.001 mm çözünürlük ve 100 Hz kapalı çevrim çift eksen optik çap takibi.</p>
+            <span class="loop-step-link">İncele →</span>
+          </a>
 
-              <div class="field-group">
-                <label class="field-label" for="formNotes" data-i18n="form_notes_label">Teknik Gereksinimler &amp; Proje Kapsamı</label>
-                <textarea id="formNotes" name="Technical Scope" rows="4" required class="aircar-input" placeholder="Proses parametreleri, hedef toleranslar veya kurulum detayları..." data-i18n-placeholder="form_notes_placeholder"></textarea>
-              </div>
-
-              <button type="submit" class="btn-solid-black" style="width: 100%; margin-top: 6px;">
-                <span data-i18n="form_submit">Mühendislik Talebini Gönder</span>
-              </button>
-            </form>
-
-            <div id="contactSuccess" class="form-success-box">
-              <div class="success-check">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
-              </div>
-              <h3 style="font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 8px;" data-i18n="form_success_title">Talebiniz Alındı</h3>
-              <p style="color: var(--ink-muted); font-size: 14.5px; max-width: 42ch; margin-inline: auto; margin-bottom: 22px;" data-i18n="form_success_desc">Mühendislik talebiniz ekibimize iletildi. Teknik parametreleriniz incelenerek bir iş günü içinde size dönüş yapılacaktır.</p>
-              <button type="button" id="btnSendAnother" class="btn-outline-dark" data-i18n="btn_send_another">Yeni Bir Talep Gönder</button>
-            </div>
+          <div class="loop-step">
+            <span class="loop-step-num">05 · Çıktı</span>
+            <div class="loop-step-title">Kalite kontrollü filament</div>
+            <p class="loop-step-desc">±0.003 mm doğrulukta, zaman damgalı CSV kayıtlı ve sertifikalı makaralar.</p>
           </div>
         </div>
       </div>
     </section>
 
+    <section class="section section-steel">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Neden APH Labs?</div>
+          <h2>Laboratuvar çevikliği, ağır sanayi dayanıklılığı</h2>
+        </div>
+
+        <div class="grid-3 reveal">
+          <div class="card">
+            <div class="eyebrow">01 · Tezgah Üstü &amp; Sessiz</div>
+            <h3>Laboratuvar masanızda endüstriyel performans</h3>
+            <p class="text-muted">Devasa test tesisleri ve gürültülü makineler yerine; doğrudan tezgah üstünde veya üretim hattında çalışacak şekilde optimize edilmiş kompakt, düşük akustik profilli sistemler.</p>
+          </div>
+          <div class="card">
+            <div class="eyebrow">02 · Sıfırdan Mühendislik</div>
+            <h3>CNC işleme ve bireysel kalibrasyon</h3>
+            <p class="text-muted">-20 °C ila +70 °C çalışma aralığında doğrulanan rijit alüminyum şasiler, SS316 kesici çekirdekler ve hassas optik gövdeler; teslimat öncesi tolerans ve kalibrasyon kontrollerinden geçer.</p>
+          </div>
+          <div class="card">
+            <div class="eyebrow">03 · Açık Dijital Arayüzler</div>
+            <h3>Doğrudan veri akışı ve kapalı çevrim kontrol</h3>
+            <p class="text-muted">USB, UART, CAN ve Ethernet bağlantıları; Python, ROS 2 ve zaman damgalı CSV desteğiyle mevcut otomasyon hatlarınıza ve araştırma düzeneklerinize sorunsuz entegre olur.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <div class="eyebrow">Mühendislik Hizmetleri</div>
+            <h2>Uçtan uca mühendislik ve özel imalat</h2>
+          </div>
+          <a href="/hizmetler/" class="btn btn-secondary">Tüm hizmetleri incele →</a>
+        </div>
+
+        <div class="grid-3 reveal">
+        <div class="card">
+          <div class="eyebrow">01 · CAD</div>
+          <h3>Parametrik CAD & Mekanik Mühendislik</h3>
+          <p class="text-muted" style="font-size:15px;">Endüstriyel makineler için 3D katı modelleme, kinematik mekanizmalar, tolerans yığılım analizi ve DFM/DFA optimizasyonu.</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">02 · CFD</div>
+          <h3>Aerodinamik Simülasyon & Akış Araştırmaları</h3>
+          <p class="text-muted" style="font-size:15px;">Hesaplamalı akışkanlar dinamiği (CFD), çoklu fan akış matrisi senkronizasyonu, sınır tabaka çalışmaları ve anti-girdap şartlandırma.</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">03 · OPTİK</div>
+          <h3>Temassız Optik Ölçüm & Muayene Cihazları</h3>
+          <p class="text-muted" style="font-size:15px;">Ortogonal çift eksenli ölçüm, sub-mikron kenar algılama algoritmaları, telecentric aydınlatma ve anlık ovallik takibi.</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">04 · DSP</div>
+          <h3>Gömülü Sistemler & Yüksek Hızlı DSP Yazılımı</h3>
+          <p class="text-muted" style="font-size:15px;">Gerçek zamanlı DSP sinyal işleme, optik sensör sürücüleri ve endüstriyel haberleşme mimarileri (CAN, UART, RS-485, Ethernet).</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">05 · KONTROL</div>
+          <h3>Endüstriyel Otomasyon & Kapalı Çevrim Kontrol</h3>
+          <p class="text-muted" style="font-size:15px;">Gerçek zamanlı hat senkronizasyonu, ekstrüder çekici hızı ve vida devri otomatik PID regülasyonu ve sensör geri besleme döngüleri.</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">06 · ANAHTAR TESLİM</div>
+          <h3>Özel Anahtar Teslim Makine & Prototipleme</h3>
+          <p class="text-muted" style="font-size:15px;">Fikirden çalışan makineye kuruma özel mekanik tasarım, hızlı yinelemeli prototipleme, tezgah üstü laboratuvar cihazları.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Projeniz için mühendislik ekibimizle görüşün</h2>
+            <p class="text-muted" style="max-width:58ch;">Standart laboratuvar platformları, modüler akış jeneratörü konfigürasyonları veya kuruma özel anahtar teslim otomasyon sistemleri için doğrudan teklif alın.</p>
+          </div>
+          <div class="btn-group">
+            <a href="/iletisim/" class="btn btn-secondary">İletişim</a>
+            <a href="/teklif/" class="btn btn-primary">Teklif al</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-
-  <!-- ======================================================================
-       14. COMPACT DARK FOOTER (#222222 — AirCar Signature Footer)
-       ====================================================================== -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-top">
+      <div class="footer-grid">
         <div>
-          <div class="footer-newsletter-title" data-i18n="footer_news_title">Güncel Kalın</div>
-          <form class="newsletter-form">
-            <input type="email" required class="newsletter-input" placeholder="E-postanızı girin" data-i18n-placeholder="footer_news_placeholder" aria-label="E-posta">
-            <button type="submit" class="newsletter-btn" data-i18n="footer_news_btn">Bültene Abone Olun</button>
-          </form>
-          <div class="newsletter-feedback" aria-live="polite"></div>
+          <img src="/assets/logo.svg" alt="APH Labs" class="footer-logo">
+          <p style="font-size:14.5px;max-width:34ch;">Açık dijital arayüzlere sahip tezgah üstü endüstriyel laboratuvar cihazları.</p>
+          <p style="margin-top:12px;font-size:14.5px;"><a href="mailto:info@aph-labs.com" style="color:#FFFFFF;text-decoration:underline;">info@aph-labs.com</a></p>
         </div>
-
-        <div class="footer-social" aria-label="Bağlantılar">
-          <a href="mailto:info@aphlaboratories.com" class="social-circle" aria-label="E-posta">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-          </a>
-          <a href="products/" class="social-circle" aria-label="Ürünler">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-          </a>
-          <a href="order/" class="social-circle" aria-label="Konfigüratör">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-          </a>
+        <div>
+          <div class="footer-heading">Filament Üretimi</div>
+          <ul class="footer-links">
+            <li><a href="/filament-uretimi/">Genel Bakış</a></li>
+            <li><a href="/filament-uretimi/blackbox/" data-product-name="gauge">BlackBox</a></li>
+            <li><a href="/filament-uretimi/parcalayici/" data-product-name="shredder">Endüstriyel Parçalayıcı</a></li>
+            <li><a href="/filament-uretimi/ekstruder/" data-product-name="extruder">Filament Ekstrüder</a></li>
+          </ul>
         </div>
-
-        <div class="footer-contact-links">
-          <span><span data-i18n="footer_contact">İletişim</span>: <a href="mailto:info@aphlaboratories.com">info@aphlaboratories.com</a></span>
-          <a href="privacy/" data-i18n="footer_privacy">Gizlilik Politikası</a>
+        <div>
+          <div class="footer-heading">Aerodinamik Test</div>
+          <ul class="footer-links">
+            <li><a href="/aerodinamik-test/">Genel Bakış</a></li>
+            <li><a href="/aerodinamik-test/akis-jeneratoru/" data-product-name="flow">Aerodinamik Akış Jeneratörü</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Kurumsal</div>
+          <ul class="footer-links">
+            <li><a href="/hizmetler/">Hizmetler</a></li>
+            <li><a href="/teklif/">Teklif al</a></li>
+            <li><a href="/iletisim/">İletişim</a></li>
+            <li><a href="/gizlilik/">Gizlilik Politikası</a></li>
+          </ul>
         </div>
       </div>
-
       <div class="footer-bottom">
-        <div style="display:flex; align-items:center; gap:14px;">
-          <img src="assets/img/logo/aph_labs_logo_white.png" alt="APH Labs" class="footer-logo-img">
-          <span data-i18n="footer_copy">© 2026 APH Labs — Hassas Mühendislik ve Endüstriyel Cihazlar</span>
-        </div>
-        <div class="footer-legal-links">
-          <a href="products/" data-i18n="nav_all_systems">Tüm Ürünler ve Çözümler</a>
-          <a href="order/" data-i18n="nav_order_cta">Teklif / Sipariş</a>
-          <a href="privacy/" data-i18n="footer_privacy">Gizlilik Politikası</a>
-        </div>
+        <span>© 2026 APH Labs — Hassas Mühendislik ve Endüstriyel Cihazlar</span>
+        <span>www.aph-labs.com</span>
       </div>
     </div>
   </footer>
-
-  <script src="assets/js/main.js?v=3"></script>
+  <script src="/assets/js/products.js?v=6"></script>
+  <script src="/assets/js/site.js?v=7"></script>
 </body>
 </html>
