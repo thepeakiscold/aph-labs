@@ -280,7 +280,7 @@ function localMask(text) {
   };
   const masked = text
     .replace(/(?<![A-Za-z0-9])(TR\s?\d{2}(?:\s?\d{4}){5}\s?\d{2})(?![A-Za-z0-9])/gi, m => validIBAN(m) ? tok("IBAN", m) : m)
-    .replace(/(?<![A-Za-z0-9._%+-])([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,24})(?![A-Za-z0-9._%+-])/g, m => tok("EMAIL", m))
+    .replace(/(?<![A-Za-z0-9._%+-])([A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,24})(?![A-Za-z0-9_%+-]|\.[A-Za-z0-9])/g, m => tok("EMAIL", m))
     .replace(/(?<!\d)(\d{4}[ -]?\d{4}[ -]?\d{4}[ -]?\d{1,4}(?:[ -]?\d{3})?)(?!\d)/g, m => validLuhn(m) ? tok("CC", m) : m)
     .replace(/(?<!\d)([1-9]\d{10})(?!\d)/g, m => validTCKN(m) ? tok("TCKN", m) : m)
     .replace(/(?<!\d)((?:\+90|0090|0)?[\s.-]*5\d{2}[\s.-]*\d{3}[\s.-]*\d{2}[\s.-]*\d{2})(?!\d)/g, m => [10,11,12,14].includes(m.replace(/\D/g,"").length) ? tok("TEL", m) : m);
