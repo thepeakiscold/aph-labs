@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>APH Labs TrLLM — %100 Türkiye Veri Yerleşimli, KVKK Uyumlu 128K AI API</title>
+<meta name="description" content="Verileriniz Türkiye sınırlarından çıkmadan 128K context, otomatik özetleme, Sıfır-Kayıt (Zero-Data-Retention), AES-256-GCM ve KVKK Madde 7 Crypto-Shredding özellikli OpenAI-uyumlu kurumsal AI API." />
+<style>
+  :root {
+    --bg: #08090d;
+    --bg-elev: #0f121a;
+    --card: #131722;
+    --border: #232a3d;
+    --text: #eef1f7;
+    --muted: #98a2bd;
+    --brand: #9f1239;
+    --brand-bright: #e11d48;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --blue: #3b82f6;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 18% 0%, rgba(159,18,57,.16), transparent 36%),
+                radial-gradient(circle at 86% 8%, rgba(16,185,129,.10), transparent 32%),
+                var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  a { color: #fca5a5; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  header {
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(12px);
+    background: rgba(8,9,13,.84);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 16px; flex-wrap: wrap; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .4px; font-size: 16px; color: var(--text); }
+  .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brand-bright); box-shadow: 0 0 12px var(--brand-bright); }
+  .nav-links { display: flex; gap: 18px; align-items: center; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+  .nav-links a { color: var(--muted); font-weight: 500; }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+  .hero { padding: 54px 0 36px; text-align: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: rgba(16,185,129,.12); color: #6ee7b7; border: 1px solid rgba(16,185,129,.35);
+    margin-bottom: 18px;
+  }
+  h1 { font-size: clamp(28px, 4.4vw, 48px); line-height: 1.12; margin: 0 auto 16px; max-width: 880px; letter-spacing: -.6px; }
+  .lead { color: var(--muted); font-size: clamp(15px, 1.8vw, 18px); max-width: 760px; margin: 0 auto 28px; }
+  .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  button, .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: transform .12s, border-color .15s, background .15s;
+  }
+  button:hover, .btn:hover { border-color: #3d4868; transform: translateY(-1px); text-decoration: none; }
+  .btn-primary { background: linear-gradient(135deg, var(--brand), var(--brand-bright)); border-color: transparent; color: #fff; }
+  .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); border-color: transparent; color: #fff; }
+  .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 8px; }
+
+  .metrics {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px;
+    margin: 28px 0 42px;
+  }
+  .metric {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    text-align: left;
+  }
+  .metric .v { font-size: 24px; font-weight: 800; color: #fff; letter-spacing: -.3px; }
+  .metric .v.ok { color: #34d399; }
+  .metric .k { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  section { padding: 28px 0; }
+  .sec-title { font-size: 24px; margin: 0 0 8px; letter-spacing: -.3px; }
+  .sec-sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; max-width: 780px; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+  .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+  .tab { background: var(--bg-elev); color: var(--muted); border: 1px solid var(--border); padding: 9px 15px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .tab.active { background: var(--brand); border-color: var(--brand-bright); color: #fff; }
+  .hidden { display: none !important; }
+
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: #c9d2eb; margin-bottom: 6px; }
+  input, textarea, select {
+    width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg-elev); color: var(--text); font-size: 13px; font-family: inherit;
+  }
+  textarea { min-height: 150px; resize: vertical; line-height: 1.5; }
+  pre, code { font-family: var(--mono); }
+  .out-box {
+    background: #090b11; border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; min-height: 150px; white-space: pre-wrap; word-break: break-word;
+    font-size: 13px; line-height: 1.55;
+  }
+  .code-block {
+    background: #090b11; border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; overflow-x: auto; font-size: 12.5px; line-height: 1.55; margin: 0; color: #dbeafe;
+  }
+  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+    background: rgba(59,130,246,.15); color: #93c5fd; border: 1px solid rgba(59,130,246,.3);
+  }
+  .tag.green { background: rgba(16,185,129,.15); color: #6ee7b7; border-color: rgba(16,185,129,.35); }
+  .tag.red { background: rgba(225,29,72,.15); color: #fda4af; border-color: rgba(225,29,72,.35); }
+  .notice {
+    padding: 12px 14px; border-radius: 10px; font-size: 12.5px;
+    background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.3); color: #a7f3d0;
+    margin-bottom: 16px;
+  }
+  .notice.warn { background: rgba(245,158,11,.08); border-color: rgba(245,158,11,.35); color: #fde68a; }
+  .kpi-inline { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .kpi-inline strong { color: #fff; }
+  .sec-card h3 { margin: 0 0 6px; font-size: 15px; color: #fff; }
+  .sec-card p { margin: 0; font-size: 13px; color: var(--muted); }
+  .bar-bg { background: #0b0e16; border: 1px solid var(--border); border-radius: 999px; height: 14px; overflow: hidden; margin: 10px 0; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--blue)); transition: width .25s; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding: 26px 0 42px; font-size: 12.5px; color: var(--muted); }
+  .hl { background: rgba(245,158,11,.22); color: #fde68a; padding: 1px 4px; border-radius: 4px; font-family: var(--mono); font-size: 12px; }
+  .hl-ok { background: rgba(16,185,129,.22); color: #6ee7b7; padding: 1px 4px; border-radius: 4px; font-family: var(--mono); font-size: 12px; }
+  .row-inline { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  input[type="checkbox"] { width: auto; }
+  #toast {
+    position: fixed; bottom: 20px; right: 20px; background: #171c2b;
+    border: 1px solid var(--emerald); color: #d1fae5; padding: 10px 16px; border-radius: 10px;
+    font-size: 13px; z-index: 50; box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-dot"></span>APH Labs <span style="color:var(--muted);font-weight:500;">/ TrLLM 128K</span></a>
+    <nav class="nav-links">
+      <a href="#playground">İnteraktif Demo</a>
+      <a href="#kvkk">KVKK & Güvenlik</a>
+      <a href="#sdk">Entegrasyon</a>
+      <a href="#meeting" class="btn btn-sm btn-primary" style="color:#fff;">Görüşme Planla</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <div class="pill">🇹🇷 %100 Türkiye İçi Veri Yerleşimi · Sıfır-Kayıt (Zero-Data-Retention) · KVKK Madde 9 &amp; 12</div>
+    <h1>Verileriniz Türkiye'den Çıkmadan <span style="color:#fb7185;">128K Context</span> Kurumsal Yapay Zeka API</h1>
+    <p class="lead">
+      Sözleşmelerinizi, denetim dosyalarınızı, ERP kayıtlarınızı ve müşteri verilerinizi yurt dışı bulutlara göndermeyin.
+      Mevcut yazılımlarınıza yalnızca <code>base_url</code> ve <code>api_key</code> değiştirerek 2 dakikada bağlanan, uçtan uca şifreli,
+      otomatik context özetlemeli OpenAI-uyumlu kurumsal AI altyapısı.
+    </p>
+    <div class="cta-row">
+      <a href="#playground" class="btn btn-primary">Arayüzde Hemen Dene</a>
+      <a href="#meeting" class="btn btn-emerald">Deneme Anahtarı &amp; Görüşme Planla</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><div class="v ok">131.072</div><div class="k">Token Context (128K) · Oto-Özetlemeli</div></div>
+      <div class="metric"><div class="v">128–140</div><div class="k">tok/s Gerçek Türkçe Üretim Hızı</div></div>
+      <div class="metric"><div class="v">2.411</div><div class="k">tok/s Prefill (110.5K token ölçümü)</div></div>
+      <div class="metric"><div class="v ok">%100</div><div class="k">110.5K Needle-in-a-Haystack Doğruluğu</div></div>
+      <div class="metric"><div class="v">0 bayt</div><div class="k">Inference Motoru Dış İnternet Çıkışı</div></div>
+      <div class="metric"><div class="v ok">5,5 sn</div><div class="k">Soğuk Başlangıç Yüklenme Süresi</div></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PLAYGROUND -->
+  <section id="playground">
+    <h2 class="sec-title">İnteraktif Deneme Alanı</h2>
+    <p class="sec-sub">
+      Aşağıdaki <strong>Anında Yerel Demo</strong> hiçbir API anahtarı gerektirmeden tarayıcınızda çalışır.
+      Deneme anahtarınız varsa <strong>Canlı TR API Playground</strong> sekmesinden doğrudan Türkiye içi sunucumuzla görüşebilirsiniz.
+    </p>
+
+    <div class="card">
+      <div class="notice">
+        <strong>KVKK Şeffaflık Notu:</strong> Bu sayfa sıfır harici CDN, sıfır çerez ve sıfır izleyici (analytics) içerir.
+        Canlı API modunda yazdığınız metinler <strong>GitHub sunucularına uğramaz</strong>; tarayıcınızdan doğrudan
+        Türkiye lokasyonlu TLS 1.3 uç noktasına (<code>HTTPS</code>) gönderilir.
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="tabLocalBtn" onclick="switchTab('local')">1. Anında KVKK PII &amp; 128K Demo (Anahtarsız)</button>
+        <button class="tab" id="tabLiveBtn" onclick="switchTab('live')">2. Canlı TR API Playground (API Anahtarıyla)</button>
+      </div>
+
+      <!-- TAB 1: LOCAL INSTANT DEMO -->
+      <div id="tabLocal">
+        <div class="chip-row">
+          <span class="muted" style="font-size:12px;align-self:center;">Hazır senaryo:</span>
+          <button class="btn btn-sm" onclick="loadPiiPreset('hukuk')">Hukuk Sözleşmesi</button>
+          <button class="btn btn-sm" onclick="loadPiiPreset('ymm')">Denetim / YMM &amp; IBAN</button>
+          <button class="btn btn-sm" onclick="loadPiiPreset('saglik')">Sağlık / Hasta Kaydı</button>
+          <button class="btn btn-sm" onclick="runLocalPiiDemo()">Maskelemeyi Çalıştır</button>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label for="piiInput">Orijinal Kurumsal Metin (TCKN, IBAN, Kart, Telefon, E-posta içerir)</label>
+            <textarea id="piiInput" oninput="runLocalPiiDemo()"></textarea>
+            <div class="kpi-inline">
+              <span>Sağlama testi: <strong>Geçersiz 11 hane sipariş no ve hatalı IBAN maskelenmez!</strong></span>
+            </div>
+          </div>
+          <div>
+            <label>Modele Giden Anonim Metin (<code>X-PII-Mask: true</code> · Yalnızca RAM'de)</label>
+            <div id="piiMaskedOut" class="out-box"></div>
+            <div class="kpi-inline" id="piiStats"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <label>İstemciye Dönen Yanıt (Otomatik Geri Açma Simülasyonu)</label>
+          <div id="piiRestoredOut" class="out-box" style="min-height:84px;"></div>
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:24px 0;">
+
+        <h3 style="margin:0 0 6px;font-size:16px;">128K Otomatik Context Sıkıştırma Simülatörü</h3>
+        <p class="sec-sub" style="margin-bottom:10px;">
+          İster 200 sayfalık sözleşme, ister bitmeyen sohbet geçmişi gönderin; API <code>context_length_exceeded</code> hatası vermez.
+        </p>
+        <div class="grid2" style="align-items:center;">
+          <div>
+            <label for="ctxSlider">Gönderilen Belge / Geçmiş Boyutu: <strong id="ctxSliderVal">118.000</strong> token</label>
+            <input type="range" id="ctxSlider" min="4000" max="220000" step="2000" value="118000" oninput="updateCtxSim()" />
+            <div class="bar-bg"><div id="ctxBar" class="bar-fill" style="width:90%;"></div></div>
+            <div class="kpi-inline" id="ctxSummary"></div>
+          </div>
+          <pre class="code-block" id="ctxHeaders"></pre>
+        </div>
+      </div>
+
+      <!-- TAB 2: LIVE API PLAYGROUND -->
+      <div id="tabLive" class="hidden">
+        <div class="notice warn">
+          Henüz deneme anahtarınız yoksa aşağıdaki <a href="#meeting" style="color:#fde68a;text-decoration:underline;">Görüşme Planla</a>
+          formundan veya <strong>info@aphlaboratories.com</strong> adresine <code>DEMO</code> yazarak ücretsiz deneme anahtarı talep edebilirsiniz.
+        </div>
+
+        <div class="grid3" style="margin-bottom:14px;">
+          <div>
+            <label for="apiBase">API Base URL (Türkiye Sunucusu)</label>
+            <input id="apiBase" placeholder="https://api.alanadiniz.com.tr" value="" />
+          </div>
+          <div>
+            <label for="apiKey">Deneme API Anahtarı (yalnızca RAM'de tutulur)</label>
+            <input id="apiKey" type="password" placeholder="tr_live_..." />
+          </div>
+          <div>
+            <label for="apiModel">Model Alias</label>
+            <select id="apiModel">
+              <option value="tr-llm-35b-128k">tr-llm-35b-128k (128K)</option>
+              <option value="qwen4-35b-128k">qwen4-35b-128k (128K)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chip-row">
+          <button class="btn btn-sm" onclick="loadPromptPreset('kvkk')">Örnek: KVKK Madde 12 Özeti</button>
+          <button class="btn btn-sm" onclick="loadPromptPreset('sozlesme')">Örnek: Sözleşme Risk Analizi</button>
+          <button class="btn btn-sm" onclick="loadPromptPreset('pii')">Örnek: PII Maskeli Kayıt</button>
+          <label class="row-inline" style="margin:0;cursor:pointer;">
+            <input type="checkbox" id="optPiiMask" checked /> <code>X-PII-Mask: true</code>
+          </label>
+          <label class="row-inline" style="margin:0;cursor:pointer;">
+            <input type="checkbox" id="optFastMode" checked /> Hızlı yanıt (<code>reasoning_effort: none</code>)
+          </label>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label for="livePrompt">Prompt / Kurumsal İstek</label>
+            <textarea id="livePrompt" placeholder="Sözleşme maddesi, ERP verisi veya sorunuzu yazın..."></textarea>
+            <div class="row-inline" style="margin-top:10px;">
+              <button class="btn-primary" id="sendBtn" onclick="sendLiveRequest()">İsteği Gönder (Stream)</button>
+              <button class="btn-sm" onclick="checkLiveHealth()">Sunucu Durumu</button>
+            </div>
+          </div>
+          <div>
+            <label>Canlı Yanıt (SSE Akışı)</label>
+            <div id="liveOut" class="out-box">Henüz istek gönderilmedi.</div>
+            <div class="kpi-inline" id="liveMeta"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KVKK & SECURITY -->
+  <section id="kvkk">
+    <h2 class="sec-title">KVKK &amp; Çok Katmanlı Güvenlik Mimarisi</h2>
+    <p class="sec-sub">6698 sayılı KVKK Madde 7 (İmha), Madde 9 (Yurt Dışı Veri Aktarımı) ve Madde 12 (Teknik/İdari Tedbirler) gereksinimleri mimari düzeyde uygulanır.</p>
+    <div class="grid3">
+      <div class="card sec-card">
+        <h3>%100 Türkiye Veri Yerleşimi</h3>
+        <p>TLS 1.3 sonlandırma (TR VPS) ve GPU çıkarım sunucusu Türkiye'dedir. Cloudflare Proxy veya yabancı tünel kullanılmaz; RIPE WHOIS ve <code>mtr</code> ile doğrulanabilir.</p>
+      </div>
+      <div class="card sec-card">
+        <h3>Sıfır-Kayıt (Zero-Data-Retention)</h3>
+        <p>Varsayılan modda prompt ve yanıtlar diske, veritabanına veya erişim loglarına yazılmaz. Yalnızca anonim token/gecikme telemetrisi tutulur.</p>
+      </div>
+      <div class="card sec-card">
+        <h3>Çevrimdışı Inference Motoru</h3>
+        <p><code>llama-server</code>, <code>--offline</code> ve derleme zamanında kapalı <code>CURL</code> ile ayrı kullanıcı altında <code>nftables</code> engeliyle internete sıfır çıkış yapar.</p>
+      </div>
+      <div class="card sec-card">
+        <h3>Cross-Tenant Önbellek İzolasyonu</h3>
+        <p><code>--cache-ram 0</code> ve <code>--no-cache-idle-slots</code> zorunludur; her kiracı değişiminde <code>cache_prompt: false</code> ile bellek/yan-kanal sızıntısı önlenir.</p>
+      </div>
+      <div class="card sec-card">
+        <h3>Donanım Destekli Şifreleme</h3>
+        <p>WireGuard iç tünel, LUKS2 (512-bit) disk şifreleme, kiracı başı AES-256-GCM DEK (TPM 2.0 <code>systemd-creds</code> korumalı Master KEK) ve Argon2id API anahtarları.</p>
+      </div>
+      <div class="card sec-card">
+        <h3>Madde 7 Crypto-Shredding</h3>
+        <p><code>DELETE /v1/tenant/data</code> çağrısı kiracının DEK anahtarını ve tüm şifreli oturumlarını anında yok ederek verileri matematiksel olarak geri döndürülemez biçimde imha eder.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SDK EXAMPLES -->
+  <section id="sdk">
+    <h2 class="sec-title">2 Dakikada Mevcut Yazılımlarınıza Bağlayın</h2>
+    <p class="sec-sub">OpenAI SDK, LangChain, n8n, Dify veya Cursor'da yalnızca <code>base_url</code> ve <code>api_key</code> değerini değiştirmeniz yeterlidir.</p>
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" onclick="showSdk('python', this)">Python (OpenAI SDK)</button>
+        <button class="tab" onclick="showSdk('curl', this)">cURL (KVKK PII Mask)</button>
+        <button class="tab" onclick="showSdk('node', this)">Node.js</button>
+        <button class="tab" onclick="showSdk('shred', this)">KVKK m.7 İmha</button>
+      </div>
+      <pre class="code-block" id="sdkCode"></pre>
+      <div style="margin-top:10px;">
+        <button class="btn btn-sm" onclick="copyText(document.getElementById('sdkCode').textContent)">Kodu Kopyala</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEETING REQUEST -->
+  <section id="meeting">
+    <h2 class="sec-title">Memnun Kaldıysanız Görüşme Planlayalım</h2>
+    <p class="sec-sub">
+      Firmanızın kullanım senaryosuna özel <strong>ücretsiz deneme API anahtarı</strong>, KVKK Veri İşleyen Sözleşmesi (DPA) örneği ve
+      teknik kanıt paketi için 15 dakikalık kısa bir online görüşme planlayabiliriz.
+    </p>
+    <div class="card">
+      <div class="grid2">
+        <div>
+          <label for="mCompany">Firma Adı *</label>
+          <input id="mCompany" placeholder="Örn. Anadolu Denetim A.Ş." oninput="updateMailto()" />
+        </div>
+        <div>
+          <label for="mSector">Sektör</label>
+          <select id="mSector" onchange="updateMailto()">
+            <option>Hukuk / LegalTech</option>
+            <option>Bağımsız Denetim / YMM / Muhasebe</option>
+            <option>ERP / Kurumsal Yazılım / SaaS</option>
+            <option>Finans / Fintek / Sigorta</option>
+            <option>Sağlık / Özel Hastane / MedTech</option>
+            <option>Diğer Kurumsal</option>
+          </select>
+        </div>
+        <div>
+          <label for="mContact">Ad Soyad / Görev</label>
+          <input id="mContact" placeholder="Örn. Mehmet Yılmaz, BT Müdürü" oninput="updateMailto()" />
+        </div>
+        <div>
+          <label for="mSlot">Uygun Gün / Saat Aralığı</label>
+          <input id="mSlot" placeholder="Örn. Salı 14:00 – 16:00" oninput="updateMailto()" />
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <label for="mUseCase">Kısa Kullanım Senaryosu / İhtiyaç</label>
+        <textarea id="mUseCase" style="min-height:90px;" placeholder="Örn. 80–120K token sözleşme analizi, dahili KVKK uyumlu asistan, ERP entegrasyonu..." oninput="updateMailto()"></textarea>
+      </div>
+      <div class="row-inline" style="margin-top:16px;">
+        <a id="mailtoBtn" class="btn btn-emerald" href="mailto:info@aphlaboratories.com">E-posta ile Görüşme Talebi Gönder</a>
+        <button class="btn" onclick="copyMeetingText()">Talep Metnini Kopyala</button>
+        <span class="muted" style="font-size:12.5px;">Doğrudan iletişim: <a href="mailto:info@aphlaboratories.com"><strong>info@aphlaboratories.com</strong></a></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div><strong>APH Labs</strong> · KVKK Uyumlu Kurumsal Yapay Zeka Altyapısı (Türkiye)</div>
+    <div>İletişim: <a href="mailto:info@aphlaboratories.com">info@aphlaboratories.com</a> · Sıfır Çerez · Sıfır Harici CDN</div>
+  </div>
+</footer>
+
+<div id="toast" class="hidden"></div>
+
+<script>
+function esc(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(() => el.classList.add("hidden"), 3400);
+}
+function copyText(txt) {
+  navigator.clipboard.writeText(txt).then(() => toast("Panoya kopyalandı.")).catch(() => toast("Kopyalama başarısız."));
+}
+
+// Tabs
+function switchTab(name) {
+  const isLocal = name === "local";
+  document.getElementById("tabLocal").classList.toggle("hidden", !isLocal);
+  document.getElementById("tabLive").classList.toggle("hidden", isLocal);
+  document.getElementById("tabLocalBtn").classList.toggle("active", isLocal);
+  document.getElementById("tabLiveBtn").classList.toggle("active", !isLocal);
+}
+
+// Client-side Turkish KVKK PII validators (matches gateway/pii.py logic exactly)
+function isValidTCKN(val) {
+  const d = val.replace(/\D/g, "");
+  if (d.length !== 11 || d[0] === "0") return false;
+  const n = [...d].map(Number);
+  const odd = n[0] + n[2] + n[4] + n[6] + n[8];
+  const even = n[1] + n[3] + n[5] + n[7];
+  const d10 = (((odd * 7) - even) % 10 + 10) % 10;
+  if (d10 !== n[9]) return false;
+  const d11 = n.slice(0, 10).reduce((a, b) => a + b, 0) % 10;
+  return d11 === n[10];
+}
+function isValidTrIBAN(val) {
+  const c = val.replace(/\s+/g, "").toUpperCase();
+  if (c.length !== 26 || !c.startsWith("TR") || !/^\d{24}$/.test(c.slice(2))) return false;
+  const rearr = c.slice(4) + c.slice(0, 4);
+  let numStr = "";
+  for (const ch of rearr) numStr += /[A-Z]/.test(ch) ? String(ch.charCodeAt(0) - 55) : ch;
+  let rem = 0;
+  for (let i = 0; i < numStr.length; i += 7) {
+    rem = parseInt(String(rem) + numStr.slice(i, i + 7), 10) % 97;
+  }
+  return rem === 1;
+}
+function isValidLuhn(val) {
+  const d = val.replace(/\D/g, "");
+  if (d.length < 13 || d.length > 19) return false;
+  let sum = 0, alt = false;
+  for (let i = d.length - 1; i >= 0; i--) {
+    let n = Number(d[i]);
+    if (alt) { n *= 2; if (n > 9) n -= 9; }
+    sum += n; alt = !alt;
+  }
+  return sum % 10 === 0;
+}
+
+const PII_PRESETS = {
+  hukuk: "Taraf: Mehmet Kaya (TCKN: 10000000146)\nSipariş Referansı (sahte 11 hane, maskelenmemeli): 15123456789\nÖdeme IBAN: TR330006100519786457841326\nİletişim: 0532 456 78 90 | mehmet.kaya@ornekfirma.com.tr\nSözleşme Bedeli: 7.850.000 TL",
+  ymm: "Mükellef Tahsilat Fişi\nIBAN: TR33 0006 1005 1978 6457 8413 26\nHatalı IBAN Örneği (korunmalı): TR330006100519786457841327\nTest Kart (Luhn geçerli): 4532 0151 1283 0366\nMali Müşavir E-posta: denetim@muhasebe-ornek.com.tr",
+  saglik: "Hasta Ön Kayıt (Özel Nitelikli Kişisel Veri)\nTCKN: 10000000146\nTelefon: +90 533 210 34 56\nE-posta: hasta@ornekmail.com.tr\nNot: Randevu onayı ve sigorta provizyon özeti hazırlanacaktır."
+};
+
+function loadPiiPreset(key) {
+  document.getElementById("piiInput").value = PII_PRESETS[key];
+  runLocalPiiDemo();
+}
+
+function runLocalPiiDemo() {
+  let text = document.getElementById("piiInput").value;
+  const fwd = new Map();
+  const rev = new Map();
+  const cnt = {};
+  let maskedTotal = 0;
+
+  function tok(kind, orig) {
+    const norm = kind === "EMAIL" ? orig.toLowerCase() : orig.replace(/[\s.-]+/g, "").toUpperCase();
+    const k = kind + "|" + norm;
+    if (fwd.has(k)) return fwd.get(k);
+    cnt[kind] = (cnt[kind] || 0) + 1;
+    const tag = `[${kind}_${cnt[kind]}]`;
+    fwd.set(k, tag);
+    rev.set(tag, orig);
+    maskedTotal++;
+    return tag;
+  }
+
+  let masked = text
+    .replace(/(?<![A-Za-z0-9])(TR\s?\d{2}(?:\s?\d{4}){5}\s?\d{2})(?![A-Za-z0-9])/gi, m => isValidTrIBAN(m) ? tok("IBAN", m) : m)
+    .replace(/(?<![A-Za-z0-9._%+-])([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,24})(?![A-Za-z0-9._%+-])/g, m => tok("EMAIL", m))
+    .replace(/(?<!\d)(\d{4}[ -]?\d{4}[ -]?\d{4}[ -]?\d{1,4}(?:[ -]?\d{3})?)(?!\d)/g, m => isValidLuhn(m) ? tok("CC", m) : m)
+    .replace(/(?<!\d)([1-9]\d{10})(?!\d)/g, m => isValidTCKN(m) ? tok("TCKN", m) : m)
+    .replace(/(?<!\d)((?:\+90|0090|0)?[\s.-]*5\d{2}[\s.-]*\d{3}[\s.-]*\d{2}[\s.-]*\d{2})(?!\d)/g, m => {
+      const len = m.replace(/\D/g, "").length;
+      return [10, 11, 12, 14].includes(len) ? tok("TEL", m) : m;
+    });
+
+  const maskedHtml = esc(masked).replace(/\[(TCKN|IBAN|CC|TEL|EMAIL)_\d+\]/g, m => `<span class="hl">${m}</span>`);
+  document.getElementById("piiMaskedOut").innerHTML = maskedHtml || "<span class='muted'>Metin girin…</span>";
+  document.getElementById("piiStats").innerHTML =
+    `<span>Maskelenen varlık: <strong>${maskedTotal}</strong></span>` +
+    `<span>TCKN: <strong>${cnt.TCKN || 0}</strong></span>` +
+    `<span>IBAN: <strong>${cnt.IBAN || 0}</strong></span>` +
+    `<span>Kart: <strong>${cnt.CC || 0}</strong></span>` +
+    `<span>Tel: <strong>${cnt.TEL || 0}</strong></span>` +
+    `<span>E-posta: <strong>${cnt.EMAIL || 0}</strong></span>`;
+
+  const tags = [...rev.keys()];
+  const modelSim = tags.length
+    ? `Kayıt incelendi ve onaylandı. İlgili anonim referanslar: ${tags.join(", ")}.`
+    : "Kişisel veri tespit edilmedi; metin doğrudan işlenebilir.";
+  const restored = esc(modelSim).replace(/\[(TCKN|IBAN|CC|TEL|EMAIL)_\d+\]/g, m => `<span class="hl-ok">${esc(rev.get(m) || m)}</span>`);
+  document.getElementById("piiRestoredOut").innerHTML = restored;
+}
+
+function updateCtxSim() {
+  const before = Number(document.getElementById("ctxSlider").value);
+  const limit = 131072;
+  const trigger = 98304;
+  const compacted = before > trigger;
+  const after = compacted ? Math.min(34000, 24000 + Math.round(before / 20)) : before;
+  const mode = before > 131072 ? "Map-Reduce (32K örtüşen blok)" : (compacted ? "Yapısal Rolling Summary" : "Ham (sıkıştırma gerekmedi)");
+  const pct = Math.min(100, Math.round((after / limit) * 100));
+  document.getElementById("ctxSliderVal").textContent = before.toLocaleString("tr-TR");
+  document.getElementById("ctxBar").style.width = pct + "%";
+  document.getElementById("ctxSummary").innerHTML =
+    `<span>Mod: <strong>${mode}</strong></span>` +
+    `<span>Sonuç: <strong>${after.toLocaleString("tr-TR")} / 131.072</strong> token (%${pct})</span>`;
+  document.getElementById("ctxHeaders").textContent =
+`HTTP/1.1 200 OK
+X-Context-Compacted: ${compacted}
+X-Context-Tokens-Before: ${before}
+X-Context-Tokens-After: ${after}
+X-Context-Limit: ${limit}
+Cache-Control: no-store`;
+}
+
+// Live Playground
+const PROMPT_PRESETS = {
+  kvkk: "6698 sayılı KVKK Madde 12 kapsamında şirketlerin alması gereken teknik ve idari tedbirleri 5 kısa maddeyle özetle.",
+  sozlesme: "Aşağıdaki maddeyi ticari risk açısından değerlendir: 'Hizmet sağlayıcı, tüm müşteri verilerini yurt dışındaki üçüncü taraf bulut sunucularında süresiz saklayabilir ve model eğitiminde kullanabilir.'",
+  pii: "Müşteri e-posta adresi ayse@ornekfirma.com.tr ve telefonu 0532 111 22 33. Tek cümlelik resmi kayıt onay mesajı yaz."
+};
+function loadPromptPreset(k) { document.getElementById("livePrompt").value = PROMPT_PRESETS[k]; }
+
+async function checkLiveHealth() {
+  const base = document.getElementById("apiBase").value.trim().replace(/\/+$/, "");
+  if (!base) return toast("Önce API Base URL girin.");
+  try {
+    const r = await fetch(base + "/health");
+    const j = await r.json();
+    document.getElementById("liveMeta").innerHTML =
+      `<span>Durum: <strong>${esc(j.status)}</strong></span>` +
+      `<span>Motor: <strong>${esc(j.llama_server)}</strong></span>` +
+      `<span>Yerleşim: <strong>${esc(j.data_residency)}</strong></span>` +
+      `<span>Sıfır-Kayıt: <strong>${j.zero_data_retention ? "Aktif" : "Pasif"}</strong></span>`;
+    toast("Sunucu erişilebilir.");
+  } catch (e) {
+    toast("Bağlantı hatası: " + e.message);
+  }
+}
+
+async function sendLiveRequest() {
+  const base = document.getElementById("apiBase").value.trim().replace(/\/+$/, "");
+  const key = document.getElementById("apiKey").value.trim();
+  const model = document.getElementById("apiModel").value;
+  const prompt = document.getElementById("livePrompt").value.trim();
+  const piiMask = document.getElementById("optPiiMask").checked;
+  const fast = document.getElementById("optFastMode").checked;
+  if (!base || !key || !prompt) return toast("Base URL, API Anahtarı ve prompt zorunludur.");
+
+  const out = document.getElementById("liveOut");
+  const btn = document.getElementById("sendBtn");
+  out.textContent = "Bağlanılıyor…";
+  btn.disabled = true;
+
+  const t0 = performance.now();
+  let ttft = null;
+  let usage = null;
+  let full = "";
+
+  try {
+    const headers = {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + key,
+      "X-PII-Mask": piiMask ? "true" : "false"
+    };
+    const payload = {
+      model,
+      stream: true,
+      stream_options: { include_usage: true },
+      max_tokens: 512,
+      temperature: 0.2,
+      messages: [{ role: "user", content: prompt }]
+    };
+    if (fast) payload.reasoning_effort = "none";
+
+    const resp = await fetch(base + "/v1/chat/completions", { method: "POST", headers, body: JSON.stringify(payload) });
+    if (!resp.ok) {
+      const errTxt = await resp.text();
+      throw new Error(`HTTP ${resp.status}: ${errTxt}`);
+    }
+    const hdrInfo = {
+      comp: resp.headers.get("X-Context-Compacted"),
+      pii: resp.headers.get("X-PII-Masked"),
+      piiN: resp.headers.get("X-PII-Entities")
+    };
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "";
+    out.textContent = "";
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      let idx;
+      while ((idx = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, idx).trim();
+        buf = buf.slice(idx + 1);
+        if (!line.startsWith("data:")) continue;
+        const data = line.slice(5).trim();
+        if (data === "[DONE]") continue;
+        try {
+          const obj = JSON.parse(data);
+          if (obj.usage) usage = obj.usage;
+          const d = obj.choices && obj.choices[0] && obj.choices[0].delta;
+          if (d && d.content) {
+            if (ttft === null) ttft = (performance.now() - t0) / 1000;
+            full += d.content;
+            out.textContent = full;
+          }
+        } catch (_) {}
+      }
+    }
+    const total = (performance.now() - t0) / 1000;
+    const cTok = (usage && usage.completion_tokens) || 0;
+    const tps = cTok && total > (ttft || 0) ? (cTok / (total - (ttft || 0))).toFixed(1) : "-";
+    document.getElementById("liveMeta").innerHTML =
+      `<span>TTFT: <strong>${(ttft || total).toFixed(2)}s</strong></span>` +
+      `<span>Hız: <strong>${tps} tok/s</strong></span>` +
+      `<span>Token: <strong>${(usage && usage.prompt_tokens) || "-"} / ${cTok || "-"}</strong></span>` +
+      `<span>Compacted: <strong>${esc(hdrInfo.comp || "-")}</strong></span>` +
+      `<span>PII Masked: <strong>${esc(hdrInfo.pii || "-")} (${esc(hdrInfo.piiN || "0")})</strong></span>`;
+  } catch (e) {
+    out.textContent = "Hata: " + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// SDK Snippets
+const SDK_SNIPPETS = {
+  python: `from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.<alanadiniz>.com.tr/v1",
+    api_key="tr_live_...",
+    default_headers={"X-PII-Mask": "true"},  # RAM-içi TCKN/IBAN/Kart maskeleme
+)
+
+resp = client.chat.completions.create(
+    model="tr-llm-35b-128k",
+    messages=[{"role": "user", "content": "Bu sözleşmedeki riskli maddeleri listele."}],
+    extra_body={"reasoning_effort": "none"},
+)
+print(resp.choices[0].message.content)`,
+  curl: `curl https://api.<alanadiniz>.com.tr/v1/chat/completions \\
+  -H "Authorization: Bearer tr_live_..." \\
+  -H "Content-Type: application/json" \\
+  -H "X-PII-Mask: true" \\
+  -d '{
+    "model": "tr-llm-35b-128k",
+    "reasoning_effort": "none",
+    "messages": [{"role": "user", "content": "KVKK m.12 tedbirlerini özetle."}]
+  }'`,
+  node: `import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://api.<alanadiniz>.com.tr/v1",
+  apiKey: "tr_live_...",
+  defaultHeaders: { "X-PII-Mask": "true" },
+});
+
+const res = await client.chat.completions.create({
+  model: "tr-llm-35b-128k",
+  messages: [{ role: "user", content: "Sözleşme özetini JSON olarak çıkar." }],
+  response_format: { type: "json_object" },
+});
+console.log(res.choices[0].message.content);`,
+  shred: `# KVKK Madde 7 — Kiracıya ait DEK anahtarını ve tüm şifreli oturumları anında imha et
+curl -X DELETE https://api.<alanadiniz>.com.tr/v1/tenant/data \\
+  -H "Authorization: Bearer tr_live_..."`
+};
+function showSdk(lang, btn) {
+  document.getElementById("sdkCode").textContent = SDK_SNIPPETS[lang];
+  if (btn) {
+    btn.parentElement.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+  }
+}
+
+// Meeting mailto builder
+function buildMeetingBody() {
+  const c = document.getElementById("mCompany").value.trim() || "<Firma Adı>";
+  const s = document.getElementById("mSector").value;
+  const p = document.getElementById("mContact").value.trim() || "-";
+  const t = document.getElementById("mSlot").value.trim() || "Uygun olduğunuz bir 15 dk";
+  const u = document.getElementById("mUseCase").value.trim() || "128K KVKK uyumlu kurumsal API denemesi";
+  return `Merhaba APH Labs Ekibi,\n\nTrLLM 128K KVKK-uyumlu kurumsal AI API için deneme anahtarı ve kısa bir görüşme talep ediyoruz.\n\n- Firma: ${c}\n- Sektör: ${s}\n- Yetkili: ${p}\n- Tercih edilen zaman: ${t}\n- Kullanım senaryosu: ${u}\n\nSaygılarımla,`;
+}
+function updateMailto() {
+  const c = document.getElementById("mCompany").value.trim() || "Kurumsal";
+  const subj = encodeURIComponent(`TrLLM 128K Demo & Görüşme Talebi — ${c}`);
+  const body = encodeURIComponent(buildMeetingBody());
+  document.getElementById("mailtoBtn").href = `mailto:info@aphlaboratories.com?subject=${subj}&body=${body}`;
+}
+function copyMeetingText() { copyText(buildMeetingBody()); }
+
+// Init
+loadPiiPreset("hukuk");
+loadPromptPreset("kvkk");
+updateCtxSim();
+showSdk("python", null);
+updateMailto();
+</script>
+</body>
+</html>
